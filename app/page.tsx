@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { TAGS } from "../lib/board";
+import { PEOPLE, TAGS, canonicalPerson } from "../lib/board";
 
 type Listing = {
   id: string;
@@ -55,7 +55,8 @@ export default function HomePage() {
   }
 
   useEffect(() => {
-    const saved = localStorage.getItem("board-person") ?? "";
+    const saved = canonicalPerson(localStorage.getItem("board-person") ?? "");
+    if (saved) localStorage.setItem("board-person", saved);
     setPerson(saved);
     load();
   }, []);
@@ -129,8 +130,8 @@ export default function HomePage() {
             </>
           ) : (
             <>
-              <button type="button" onClick={() => choose("אני")}>אני</button>
-              <button type="button" onClick={() => choose("בת הזוג")}>בת הזוג</button>
+              <button type="button" onClick={() => choose(PEOPLE[0])}>{PEOPLE[0]}</button>
+              <button type="button" onClick={() => choose(PEOPLE[1])}>{PEOPLE[1]}</button>
               <input value={draftName} onChange={(event) => setDraftName(event.target.value)} placeholder="שם אחר" />
               <button type="button" onClick={() => choose(draftName)}>כניסה</button>
             </>

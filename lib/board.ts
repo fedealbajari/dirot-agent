@@ -11,13 +11,23 @@ export const TAGS = [
   "לא מתאים",
 ] as const;
 
-export const PEOPLE = ["אני", "בת הזוג"] as const;
+export const PEOPLE = ["Federico", "Yulia"] as const;
+
+const NAME_ALIASES: Record<string, string> = {
+  אני: "Federico",
+  "בת הזוג": "Yulia",
+};
 
 const RESERVED_NAMES = new Set(["הסוכן"]);
 
+export function canonicalPerson(value: string): string {
+  const person = value.trim().slice(0, 40);
+  return NAME_ALIASES[person] ?? person;
+}
+
 export function cleanPerson(value: unknown): string | null {
   if (typeof value !== "string") return null;
-  const person = value.trim().slice(0, 40);
+  const person = canonicalPerson(value);
   if (person.length < 1 || RESERVED_NAMES.has(person)) return null;
   return person;
 }
