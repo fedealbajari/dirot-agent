@@ -23,6 +23,7 @@ const SOURCE_HOSTS: Record<string, readonly string[]> = {
   yad2: ["yad2.co.il", "www.yad2.co.il"],
   madlan: ["madlan.co.il", "www.madlan.co.il"],
   onmap: ["onmap.co.il", "www.onmap.co.il"],
+  facebook: ["facebook.com", "www.facebook.com", "m.facebook.com"],
 };
 
 export function safeListingUrl(source: string, value: unknown): string | null {

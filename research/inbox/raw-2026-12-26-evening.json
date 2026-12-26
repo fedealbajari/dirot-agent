@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-12-26 evening Asia/Jerusalem",
+  "pages": [
+    {
+      "page": "facebook-groups",
+      "status": "not checked",
+      "note": "Group feeds and Marketplace search redirected to login. No Facebook account was used."
+    },
+    {
+      "page": "facebook-public-posts",
+      "status": "opened",
+      "note": "A few public posts and Marketplace items opened without login. None printed an allowed neighborhood together with a current 4-room apartment that could be added."
+    },
+    {
+      "page": "yad2-linked-posts",
+      "status": "opened"
+    },
+    {
+      "page": "madlan-linked-posts",
+      "status": "opened"
+    },
+    {
+      "page": "onmap-linked-post",
+      "status": "opened"
+    }
+  ],
+  "facebook_opened": [
+    {
+      "url": "https://www.facebook.com/groups/ApartmentsTelAviv/posts/10162521598572194/",
+      "kept": false,
+      "reason": "Project post from 2026-01-02. Street וינגייט 1, 4 rooms, 8500. Neighborhood, floor, and size were not printed."
+    },
+    {
+      "url": "https://www.facebook.com/marketplace/item/1202839895582832/",
+      "kept": false,
+      "reason": "Opened page printed 10000 and 3 beds. Street, 4 rooms, floor, and neighborhood were not printed on that page."
+    },
+    {
+      "url": "https://www.facebook.com/marketplace/item/1962733534892792/",
+      "kept": false,
+      "reason": "Opened page printed רחוב הטייסים, 4 rooms, floor 1, 90 sqm, 10500. Neighborhood was not printed."
+    }
+  ],
+  "board_updates": [
+    "L013 price updated from 7500 to 6700 after the Yad2 post was opened.",
+    "L024 price updated from missing to 10999 after the Yad2 post was opened.",
+    "L025 price updated from missing to 6000 after the Yad2 post was opened.",
+    "L031 price updated from 8500 to 10500 after the Yad2 post was opened.",
+    "L022 removed because the opened Yad2 post is a roommate search, not a whole apartment."
+  ]
+}
