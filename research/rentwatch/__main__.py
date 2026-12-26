@@ -3,15 +3,21 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import urllib.error
+import urllib.request
+from dataclasses import replace
 from pathlib import Path
 
 from rentwatch.diff import diff_listings
 from rentwatch.filters import load_config
 from rentwatch.ingest import ingest_inbox
+from rentwatch.models import Listing
 from rentwatch.report import render_report
 from rentwatch.rules import apartment_key, decide, identity, load_rules
-from rentwatch.store import load_state, save_state
+from rentwatch.store import BOARD_PATH, STATE_PATH, load_board, load_file_snapshot, load_snapshot, save_snapshot
 from rentwatch.telegram import TelegramError, latest_chat_id, send_message
+
+DEFAULT_BOARD_URL = "https://apartment-board.apps.grok.bot/api/board"
 
 
 def cmd_ingest() -> int:
@@ -21,22 +27,68 @@ def cmd_ingest() -> int:
     return 0
 
 
-def cmd_report(dry_run: bool) -> int:
+def _split(value: str | None) -> list[str]:
+    if not value:
+        return []
+    return [part.strip() for part in value.split(",") if part.strip()]
+
+
+def _load_marks(board_url: str) -> dict[str, list[str]]:
+    if not board_url:
+        return {}
+    try:
+        with urllib.request.urlopen(board_url, timeout=20) as response:
+            payload = json.loads(response.read().decode())
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+        return {}
+    marks: dict[str, list[str]] = {}
+    for row in payload.get("marks") or []:
+        listing_id = str(row.get("listing_id") or "")
+        person = str(row.get("person") or "").strip()
+        tag = str(row.get("tag") or "").strip()
+        if not listing_id or not person or not tag:
+            continue
+        marks.setdefault(listing_id, []).append(f"{person} · {tag}")
+    return marks
+
+
+def _with_marks(listings: dict[str, Listing], marks: dict[str, list[str]]) -> dict[str, Listing]:
+    if not marks:
+        return listings
+    return {
+        key: replace(listing, marks=tuple(marks.get(listing.listing_id, ())))
+        for key, listing in listings.items()
+    }
+
+
+def cmd_report(
+    dry_run: bool,
+    send: bool,
+    listings_path: Path,
+    snapshot_path: Path,
+    checked_sources: list[str],
+    unchecked: list[str],
+    board_url: str,
+    local_snapshot: bool,
+) -> int:
     config = load_config()
-    previous = load_state()
-    current_list = ingest_inbox(config)
-    current = {item.key: item for item in current_list}
+    current = _with_marks(load_board(listings_path), _load_marks(board_url))
+    previous = load_file_snapshot(snapshot_path) if local_snapshot else load_snapshot(snapshot_path)
+    checked = set(checked_sources) if checked_sources else {item.source for item in current.values()}
     baseline = not previous
-    diff = diff_listings(previous, current)
-    text = render_report(diff, config, baseline=baseline)
-    if dry_run or not _telegram_ready():
+    diff = diff_listings(previous, current, checked)
+    text = render_report(diff, config, baseline=baseline, unchecked=unchecked)
+    if not text:
+        return 0
+    if dry_run or not send:
         sys.stdout.write(text)
-        if not dry_run:
-            sys.stdout.write("\nטלגרם לא הוגדר, הדוח הודפס כאן.\n")
-    else:
-        send_message(text)
-        print("הדוח נשלח לטלגרם")
-    save_state(current)
+        return 0
+    send_message(text)
+    snapshot = dict(current)
+    for listing in diff.carried:
+        snapshot[listing.key] = listing
+    save_snapshot(snapshot, snapshot_path)
+    print("הדוח נשלח לטלגרם")
     return 0
 
 
@@ -58,10 +110,11 @@ def cmd_apply(path: str) -> int:
             accepted.append(card)
         else:
             rejected.append((card, decision.rule, decision.reason))
+
     def sort_price(card: dict) -> int:
-        raw = card.get("price")
+        raw_price = card.get("price")
         try:
-            return int(raw)
+            return int(raw_price)
         except (TypeError, ValueError):
             return 10**9
 
@@ -96,18 +149,19 @@ def cmd_chat_id() -> int:
     return 0
 
 
-def _telegram_ready() -> bool:
-    import os
-
-    return bool(os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID"))
-
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Daily rental report")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("ingest")
     report = sub.add_parser("report")
     report.add_argument("--dry-run", action="store_true")
+    report.add_argument("--send", action="store_true")
+    report.add_argument("--listings", type=Path, default=BOARD_PATH)
+    report.add_argument("--snapshot", type=Path, default=STATE_PATH)
+    report.add_argument("--local-snapshot", action="store_true")
+    report.add_argument("--checked-sources", default="")
+    report.add_argument("--unchecked", default="")
+    report.add_argument("--board-url", default=DEFAULT_BOARD_URL)
     apply_cmd = sub.add_parser("apply")
     apply_cmd.add_argument("path")
     sub.add_parser("chat-id")
@@ -116,7 +170,16 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "ingest":
             return cmd_ingest()
         if args.command == "report":
-            return cmd_report(args.dry_run)
+            return cmd_report(
+                dry_run=args.dry_run or not args.send,
+                send=args.send,
+                listings_path=args.listings,
+                snapshot_path=args.snapshot,
+                checked_sources=_split(args.checked_sources),
+                unchecked=_split(args.unchecked),
+                board_url=args.board_url,
+                local_snapshot=args.local_snapshot or args.snapshot != STATE_PATH,
+            )
         if args.command == "apply":
             return cmd_apply(args.path)
         if args.command == "chat-id":

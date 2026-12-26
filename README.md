@@ -14,3 +14,15 @@ npm run dev
 ## כללי החילוץ
 
 הכללים נמצאים ב־`research/RULES.md`.
+
+## דוח טלגרם
+
+אחרי בדיקת המקורות ועדכון הלוח:
+
+```bash
+cd research
+PYTHONPATH=. python3 -m rentwatch report --dry-run
+PYTHONPATH=. python3 -m rentwatch report --send --checked-sources yad2,madlan,onmap --unchecked facebook
+```
+
+הדוח נשלח רק כשיש מודעה חדשה או שינוי. בלי שינוי לא נשלחת הודעה.
