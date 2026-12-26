@@ -12,10 +12,10 @@ export async function POST(request: Request) {
   if (!person || !text || !/^L\d{3}$/.test(listingId)) {
     return Response.json({ error: "בקשה לא תקינה" }, { status: 400 });
   }
-  if (tooManyWrites(request, person)) {
+  await ensureSeed();
+  if (await tooManyWrites()) {
     return Response.json({ error: "יותר מדי בקשות" }, { status: 429 });
   }
-  await ensureSeed();
   if (!(await listingExists(listingId))) {
     return Response.json({ error: "בקשה לא תקינה" }, { status: 400 });
   }

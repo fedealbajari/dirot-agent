@@ -11,10 +11,10 @@ export async function POST(request: Request) {
   if (!person || !text) {
     return Response.json({ error: "בקשה לא תקינה" }, { status: 400 });
   }
-  if (tooManyWrites(request, person)) {
+  await ensureSeed();
+  if (await tooManyWrites()) {
     return Response.json({ error: "יותר מדי בקשות" }, { status: 429 });
   }
-  await ensureSeed();
   if (await messagesFull()) {
     return Response.json({ error: "השיחה מלאה" }, { status: 429 });
   }

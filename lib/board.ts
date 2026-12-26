@@ -20,8 +20,17 @@ const NAME_ALIASES: Record<string, string> = {
 
 const RESERVED_NAMES = new Set(["הסוכן"]);
 
+function normalizeName(value: string): string {
+  return value
+    .normalize("NFKC")
+    .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 40);
+}
+
 export function canonicalPerson(value: string): string {
-  const person = value.trim().slice(0, 40);
+  const person = normalizeName(value);
   return NAME_ALIASES[person] ?? person;
 }
 
