@@ -1,5 +1,6 @@
 import { cleanPerson, TAGS } from "../../../lib/board";
-import { sql } from "../../../lib/db";
+import { ensureSeed, sql } from "../../../lib/db";
+import { listingExists, marksFull, tooManyWrites } from "../../../lib/limits";
 
 export const dynamic = "force-dynamic";
 
@@ -9,6 +10,13 @@ export async function POST(request: Request) {
   const listingId = typeof body?.listingId === "string" ? body.listingId : "";
   const tag = typeof body?.tag === "string" ? body.tag : "";
   if (!person || !/^L\d{3}$/.test(listingId) || !TAGS.includes(tag as (typeof TAGS)[number])) {
+    return Response.json({ error: "בקשה לא תקינה" }, { status: 400 });
+  }
+  if (tooManyWrites(request, person)) {
+    return Response.json({ error: "יותר מדי בקשות" }, { status: 429 });
+  }
+  await ensureSeed();
+  if (!(await listingExists(listingId))) {
     return Response.json({ error: "בקשה לא תקינה" }, { status: 400 });
   }
   const existing = await sql(
@@ -22,6 +30,9 @@ export async function POST(request: Request) {
       tag,
     ]);
     return Response.json({ on: false });
+  }
+  if (await marksFull()) {
+    return Response.json({ error: "הלוח מלא" }, { status: 429 });
   }
   await sql("insert into marks (listing_id, person, tag) values ($1, $2, $3)", [listingId, person, tag]);
   return Response.json({ on: true });
