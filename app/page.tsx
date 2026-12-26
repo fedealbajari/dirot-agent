@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { PEOPLE, TAGS, canonicalPerson, isNoGoTag } from "../lib/board";
+import { PEOPLE, TAGS, canonicalPerson, isNoGoTag, safeImagePath, safeListingUrl } from "../lib/board";
 
 type Listing = {
   id: string;
@@ -14,6 +14,8 @@ type Listing = {
   floor: string;
   size_sqm: number | null;
   added_at: string;
+  listing_url: string | null;
+  image_path: string | null;
 };
 
 type Tab = "main" | "tagged" | "rejected";
@@ -233,8 +235,21 @@ export default function HomePage() {
             const added = item.added_at
               ? new Date(item.added_at).toLocaleDateString("he-IL", { timeZone: "Asia/Jerusalem" })
               : "";
+            const listingUrl = safeListingUrl(item.source, item.listing_url);
+            const imagePath = safeImagePath(item.image_path);
+            const sourceName = SOURCE[item.source] ?? item.source;
             return (
               <article className={rejected ? "card rejected" : "card"} key={item.id}>
+                {imagePath ? (
+                  <img
+                    className="cover"
+                    src={imagePath}
+                    alt=""
+                    onError={(event) => {
+                      event.currentTarget.style.display = "none";
+                    }}
+                  />
+                ) : null}
                 <div className="top">
                   <div>
                     <strong>{item.street}</strong>
@@ -242,7 +257,14 @@ export default function HomePage() {
                       {item.neighborhood} · {item.rooms} חדרים
                       {item.floor ? ` · קומה ${item.floor}` : ""}
                       {item.size_sqm ? ` · ${item.size_sqm} מ״ר` : ""}
-                      {` · ${SOURCE[item.source] ?? item.source}`}
+                      {" · "}
+                      {listingUrl ? (
+                        <a className="source-link" href={listingUrl} target="_blank" rel="noreferrer">
+                          {sourceName}
+                        </a>
+                      ) : (
+                        sourceName
+                      )}
                       {added ? ` · נוסף ${added}` : ""}
                     </div>
                   </div>

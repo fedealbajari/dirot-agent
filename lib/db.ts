@@ -3,6 +3,7 @@ import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import pg from "pg";
 import listings from "../data/listings.json";
+import { safeImagePath, safeListingUrl } from "./board";
 
 const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
 const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
@@ -47,14 +48,32 @@ async function startLocal(): Promise<PGlite> {
   return db;
 }
 
+type SeedListing = (typeof listings)[number] & {
+  listing_url?: string | null;
+  image_path?: string | null;
+};
+
+async function fillListingMedia() {
+  for (const row of listings as SeedListing[]) {
+    await sql("update listings set listing_url = $2, image_path = $3 where id = $1", [
+      row.id,
+      safeListingUrl(row.source, row.listing_url),
+      safeImagePath(row.image_path),
+    ]);
+  }
+}
+
 export async function ensureSeed() {
   const count = await sql<{ n: number }>("select count(*)::int as n from listings");
-  if ((count[0]?.n ?? 0) > 0) return;
-  for (const row of listings) {
+  if ((count[0]?.n ?? 0) > 0) {
+    await fillListingMedia();
+    return;
+  }
+  for (const row of listings as SeedListing[]) {
     await sql(
       `insert into listings
-        (id, source, neighborhood, street, rooms, price, price_missing, floor, size_sqm, project, page_scope)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+        (id, source, neighborhood, street, rooms, price, price_missing, floor, size_sqm, project, page_scope, listing_url, image_path)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
        on conflict (id) do nothing`,
       [
         row.id,
@@ -68,6 +87,8 @@ export async function ensureSeed() {
         row.size_sqm,
         row.project,
         row.page_scope,
+        safeListingUrl(row.source, row.listing_url),
+        safeImagePath(row.image_path),
       ],
     );
   }
