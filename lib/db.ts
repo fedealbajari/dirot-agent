@@ -53,28 +53,27 @@ type SeedListing = (typeof listings)[number] & {
   image_path?: string | null;
 };
 
-async function fillListingMedia() {
+async function syncListings() {
+  const wanted = new Set<string>();
   for (const row of listings as SeedListing[]) {
-    await sql("update listings set listing_url = $2, image_path = $3 where id = $1", [
-      row.id,
-      safeListingUrl(row.source, row.listing_url),
-      safeImagePath(row.image_path),
-    ]);
-  }
-}
-
-export async function ensureSeed() {
-  const count = await sql<{ n: number }>("select count(*)::int as n from listings");
-  if ((count[0]?.n ?? 0) > 0) {
-    await fillListingMedia();
-    return;
-  }
-  for (const row of listings as SeedListing[]) {
+    wanted.add(row.id);
     await sql(
       `insert into listings
         (id, source, neighborhood, street, rooms, price, price_missing, floor, size_sqm, project, page_scope, listing_url, image_path)
        values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
-       on conflict (id) do nothing`,
+       on conflict (id) do update set
+         source = excluded.source,
+         neighborhood = excluded.neighborhood,
+         street = excluded.street,
+         rooms = excluded.rooms,
+         price = excluded.price,
+         price_missing = excluded.price_missing,
+         floor = excluded.floor,
+         size_sqm = excluded.size_sqm,
+         project = excluded.project,
+         page_scope = excluded.page_scope,
+         listing_url = excluded.listing_url,
+         image_path = excluded.image_path`,
       [
         row.id,
         row.source,
@@ -92,6 +91,18 @@ export async function ensureSeed() {
       ],
     );
   }
+  const existing = await sql<{ id: string }>("select id from listings");
+  for (const row of existing) {
+    if (wanted.has(row.id)) continue;
+    const marks = await sql<{ n: number }>("select count(*)::int as n from marks where listing_id = $1", [row.id]);
+    const notes = await sql<{ n: number }>("select count(*)::int as n from notes where listing_id = $1", [row.id]);
+    if ((marks[0]?.n ?? 0) > 0 || (notes[0]?.n ?? 0) > 0) continue;
+    await sql("delete from listings where id = $1", [row.id]);
+  }
+}
+
+export async function ensureSeed() {
+  await syncListings();
   const messages = await sql<{ n: number }>("select count(*)::int as n from messages");
   if ((messages[0]?.n ?? 0) === 0) {
     await sql("insert into messages (author, body) values ($1, $2)", [
