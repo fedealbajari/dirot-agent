@@ -14,7 +14,20 @@ from rentwatch.ingest import ingest_inbox
 from rentwatch.models import Listing
 from rentwatch.report import render_report
 from rentwatch.rules import apartment_key, decide, identity, load_rules
-from rentwatch.store import BOARD_PATH, STATE_PATH, load_board, load_file_snapshot, load_snapshot, save_snapshot
+from rentwatch.store import (
+    BOARD_PATH,
+    HERMES_STATE_PATH,
+    STATE_PATH,
+    BoardError,
+    fetch_board_payload,
+    listings_from_payload,
+    load_board,
+    load_file_snapshot,
+    load_snapshot,
+    marks_from_payload,
+    save_file_snapshot,
+    save_snapshot,
+)
 from rentwatch.telegram import TelegramError, latest_chat_id, send_message
 
 DEFAULT_BOARD_URL = "https://apartment-board.apps.grok.bot/api/board"
@@ -41,15 +54,9 @@ def _load_marks(board_url: str) -> dict[str, list[str]]:
             payload = json.loads(response.read().decode())
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
         return {}
-    marks: dict[str, list[str]] = {}
-    for row in payload.get("marks") or []:
-        listing_id = str(row.get("listing_id") or "")
-        person = str(row.get("person") or "").strip()
-        tag = str(row.get("tag") or "").strip()
-        if not listing_id or not person or not tag:
-            continue
-        marks.setdefault(listing_id, []).append(f"{person} · {tag}")
-    return marks
+    if not isinstance(payload, dict):
+        return {}
+    return marks_from_payload(payload)
 
 
 def _with_marks(listings: dict[str, Listing], marks: dict[str, list[str]]) -> dict[str, Listing]:
@@ -61,6 +68,13 @@ def _with_marks(listings: dict[str, Listing], marks: dict[str, list[str]]) -> di
     }
 
 
+def _reported_snapshot(current: dict[str, Listing], carried: list[Listing]) -> dict[str, Listing]:
+    snapshot = dict(current)
+    for listing in carried:
+        snapshot[listing.key] = listing
+    return snapshot
+
+
 def cmd_report(
     dry_run: bool,
     send: bool,
@@ -70,23 +84,38 @@ def cmd_report(
     unchecked: list[str],
     board_url: str,
     local_snapshot: bool,
+    from_board: bool = False,
+    deliver_stdout: bool = False,
 ) -> int:
     config = load_config()
-    current = _with_marks(load_board(listings_path), _load_marks(board_url))
-    previous = load_file_snapshot(snapshot_path) if local_snapshot else load_snapshot(snapshot_path)
-    checked = set(checked_sources) if checked_sources else {item.source for item in current.values()}
+    if from_board:
+        payload = fetch_board_payload(board_url)
+        current = _with_marks(listings_from_payload(payload), marks_from_payload(payload))
+        previous = load_file_snapshot(snapshot_path)
+        checked = {item.source for item in current.values()} | {item.source for item in previous.values()}
+    else:
+        current = _with_marks(load_board(listings_path), _load_marks(board_url))
+        previous = load_file_snapshot(snapshot_path) if local_snapshot else load_snapshot(snapshot_path)
+        checked = set(checked_sources) if checked_sources else {item.source for item in current.values()}
     baseline = not previous
     diff = diff_listings(previous, current, checked)
     text = render_report(diff, config, baseline=baseline, unchecked=unchecked)
+    snapshot = _reported_snapshot(current, diff.carried)
+    if deliver_stdout:
+        if dry_run:
+            if text:
+                sys.stdout.write(text)
+            return 0
+        if text:
+            sys.stdout.write(text)
+            save_file_snapshot(snapshot, snapshot_path)
+        return 0
     if not text:
         return 0
     if dry_run or not send:
         sys.stdout.write(text)
         return 0
     send_message(text)
-    snapshot = dict(current)
-    for listing in diff.carried:
-        snapshot[listing.key] = listing
     save_snapshot(snapshot, snapshot_path)
     print("הדוח נשלח לטלגרם")
     return 0
@@ -162,6 +191,12 @@ def main(argv: list[str] | None = None) -> int:
     report.add_argument("--checked-sources", default="")
     report.add_argument("--unchecked", default="")
     report.add_argument("--board-url", default=DEFAULT_BOARD_URL)
+    report.add_argument("--from-board", action="store_true")
+    report.add_argument(
+        "--deliver-stdout",
+        action="store_true",
+        help="Print the report for an external deliverer and record the local snapshot",
+    )
     apply_cmd = sub.add_parser("apply")
     apply_cmd.add_argument("path")
     sub.add_parser("chat-id")
@@ -170,21 +205,34 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "ingest":
             return cmd_ingest()
         if args.command == "report":
+            if args.deliver_stdout and not args.from_board:
+                print("--deliver-stdout requires --from-board", file=sys.stderr)
+                return 2
+            if args.deliver_stdout and args.send:
+                print("--deliver-stdout cannot be combined with --send", file=sys.stderr)
+                return 2
+            snapshot_path = args.snapshot
+            if args.from_board and args.snapshot == STATE_PATH:
+                snapshot_path = HERMES_STATE_PATH
+            local_snapshot = args.local_snapshot or args.from_board or snapshot_path != STATE_PATH
+            dry_run = args.dry_run or (not args.send and not args.deliver_stdout)
             return cmd_report(
-                dry_run=args.dry_run or not args.send,
+                dry_run=dry_run,
                 send=args.send,
                 listings_path=args.listings,
-                snapshot_path=args.snapshot,
+                snapshot_path=snapshot_path,
                 checked_sources=_split(args.checked_sources),
                 unchecked=_split(args.unchecked),
                 board_url=args.board_url,
-                local_snapshot=args.local_snapshot or args.snapshot != STATE_PATH,
+                local_snapshot=local_snapshot,
+                from_board=args.from_board,
+                deliver_stdout=args.deliver_stdout,
             )
         if args.command == "apply":
             return cmd_apply(args.path)
         if args.command == "chat-id":
             return cmd_chat_id()
-    except TelegramError as exc:
+    except (TelegramError, BoardError) as exc:
         print(str(exc), file=sys.stderr)
         return 1
     return 2
