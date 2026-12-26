@@ -4,3 +4,4 @@ node_modules
 tsconfig.tsbuildinfo
 research/**/__pycache__/
 research/data/state.json
+research/data/hermes-report-snapshot.json

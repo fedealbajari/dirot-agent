@@ -30,3 +30,5 @@ PYTHONPATH=. python3 -m rentwatch report --send --checked-sources yad2,madlan,on
 ```
 
 הדוח נשלח רק כשיש מודעה חדשה או שינוי. בלי שינוי לא נשלחת הודעה.
+
+מסירה מתוך Hermes בפרופיל `yael` מתוארת ב־`research/hermes/README.md`. הסקריפט קורא את הלוח החי ושולח רק כשיש שינוי.
