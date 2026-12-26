@@ -1,0 +1,229 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { TAGS } from "../lib/board";
+
+type Listing = {
+  id: string;
+  source: string;
+  neighborhood: string;
+  street: string;
+  rooms: string | number;
+  price: number | null;
+  price_missing: boolean;
+  floor: string;
+  size_sqm: number | null;
+};
+
+type Mark = { listing_id: string; person: string; tag: string };
+type Note = { id: number; listing_id: string; person: string; body: string };
+type Message = { id: number; author: string; body: string };
+
+const SOURCE: Record<string, string> = {
+  yad2: "יד2",
+  madlan: "מדלן",
+  homeless: "הומלס",
+  onmap: "OnMap",
+  facebook: "פייסבוק",
+};
+
+export default function HomePage() {
+  const [person, setPerson] = useState("");
+  const [draftName, setDraftName] = useState("");
+  const [listings, setListings] = useState<Listing[]>([]);
+  const [marks, setMarks] = useState<Mark[]>([]);
+  const [notes, setNotes] = useState<Note[]>([]);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [query, setQuery] = useState("");
+  const [area, setArea] = useState("הכל");
+  const [hideRejected, setHideRejected] = useState(false);
+  const [noteDraft, setNoteDraft] = useState<Record<string, string>>({});
+  const [agentDraft, setAgentDraft] = useState("");
+  const [error, setError] = useState("");
+
+  async function load() {
+    const response = await fetch("/api/board");
+    if (!response.ok) {
+      setError("לא הצלחתי לטעון את הלוח");
+      return;
+    }
+    const data = await response.json();
+    setListings(data.listings);
+    setMarks(data.marks);
+    setNotes(data.notes);
+    setMessages(data.messages);
+  }
+
+  useEffect(() => {
+    const saved = localStorage.getItem("board-person") ?? "";
+    setPerson(saved);
+    load();
+  }, []);
+
+  const areas = useMemo(
+    () => ["הכל", ...Array.from(new Set(listings.map((item) => item.neighborhood)))],
+    [listings],
+  );
+
+  const visible = listings.filter((item) => {
+    if (area !== "הכל" && item.neighborhood !== area) return false;
+    const hay = `${item.street} ${item.neighborhood} ${item.source}`.toLowerCase();
+    if (query && !hay.includes(query.trim().toLowerCase())) return false;
+    if (hideRejected && marks.some((mark) => mark.listing_id === item.id && mark.tag === "לא מתאים")) return false;
+    return true;
+  });
+
+  function choose(name: string) {
+    const clean = name.trim();
+    if (!clean) return;
+    localStorage.setItem("board-person", clean);
+    setPerson(clean);
+  }
+
+  async function toggle(listingId: string, tag: string) {
+    if (!person) return;
+    await fetch("/api/marks", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ person, listingId, tag }),
+    });
+    await load();
+  }
+
+  async function addNote(listingId: string) {
+    const body = (noteDraft[listingId] ?? "").trim();
+    if (!person || !body) return;
+    await fetch("/api/notes", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ person, listingId, body }),
+    });
+    setNoteDraft((current) => ({ ...current, [listingId]: "" }));
+    await load();
+  }
+
+  async function sendAgent() {
+    const body = agentDraft.trim();
+    if (!person || !body) return;
+    await fetch("/api/messages", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ person, body }),
+    });
+    setAgentDraft("");
+    await load();
+  }
+
+  return (
+    <main className="page">
+      <header>
+        <div>
+          <h1>לוח דירות</h1>
+          <p className="sub">מחקר משותף. הסוכן מרכז את החיפוש, ואתם מסמנים ומדברים כאן.</p>
+        </div>
+        <div className="who">
+          {person ? (
+            <>
+              <button className="on" type="button">{person}</button>
+              <button type="button" onClick={() => { localStorage.removeItem("board-person"); setPerson(""); }}>החלפת שם</button>
+            </>
+          ) : (
+            <>
+              <button type="button" onClick={() => choose("אני")}>אני</button>
+              <button type="button" onClick={() => choose("בת הזוג")}>בת הזוג</button>
+              <input value={draftName} onChange={(event) => setDraftName(event.target.value)} placeholder="שם אחר" />
+              <button type="button" onClick={() => choose(draftName)}>כניסה</button>
+            </>
+          )}
+        </div>
+      </header>
+
+      {error ? <p className="warn">{error}</p> : null}
+      {!person ? <p className="sub">בחרו שם כדי לסמן דירה או לכתוב הערה.</p> : null}
+
+      <div className="layout">
+        <section>
+          <div className="filters">
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="חיפוש רחוב או שכונה" />
+            <select value={area} onChange={(event) => setArea(event.target.value)}>
+              {areas.map((item) => <option key={item}>{item}</option>)}
+            </select>
+            <button type="button" className={hideRejected ? "on" : ""} onClick={() => setHideRejected((value) => !value)}>
+              להסתיר לא מתאים
+            </button>
+            <span className="sub">{visible.length} דירות</span>
+          </div>
+
+          {visible.map((item) => {
+            const listingMarks = marks.filter((mark) => mark.listing_id === item.id);
+            const rejected = listingMarks.some((mark) => mark.tag === "לא מתאים");
+            return (
+              <article className={rejected ? "card rejected" : "card"} key={item.id}>
+                <div className="top">
+                  <div>
+                    <strong>{item.street}</strong>
+                    <div className="meta">
+                      {item.neighborhood} · {item.rooms} חדרים
+                      {item.floor ? ` · קומה ${item.floor}` : ""}
+                      {item.size_sqm ? ` · ${item.size_sqm} מ״ר` : ""}
+                      {` · ${SOURCE[item.source] ?? item.source}`}
+                    </div>
+                  </div>
+                  <div className="price">{item.price_missing || item.price == null ? "מחיר חסר" : `${item.price.toLocaleString("he-IL")} ₪`}</div>
+                </div>
+                <div className="tags">
+                  {TAGS.map((tag) => {
+                    const mine = listingMarks.some((mark) => mark.person === person && mark.tag === tag);
+                    const others = listingMarks.filter((mark) => mark.tag === tag).map((mark) => mark.person);
+                    return (
+                      <button
+                        key={tag}
+                        type="button"
+                        className={`tag ${mine ? "on" : ""} ${others.length ? "mine" : ""}`}
+                        onClick={() => toggle(item.id, tag)}
+                        title={others.join(", ")}
+                      >
+                        {tag}{others.length ? ` · ${others.join(", ")}` : ""}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="notes">
+                  {notes.filter((note) => note.listing_id === item.id).map((note) => (
+                    <div className="note" key={note.id}>
+                      <small>{note.person}</small>
+                      <div>{note.body}</div>
+                    </div>
+                  ))}
+                </div>
+                <div className="row">
+                  <input
+                    value={noteDraft[item.id] ?? ""}
+                    onChange={(event) => setNoteDraft((current) => ({ ...current, [item.id]: event.target.value }))}
+                    placeholder="הערה לדירה הזו"
+                  />
+                  <button className="primary" type="button" onClick={() => addNote(item.id)}>שמירה</button>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+
+        <aside>
+          <h2>שיחה עם הסוכן</h2>
+          <p className="sub">מה שתכתבו כאן נשמר ללוח. הסוכן קורא את זה וממשיך את המחקר.</p>
+          {messages.map((message) => (
+            <div className="msg" key={message.id}>
+              <div className={message.author === "הסוכן" ? "agent" : ""}>{message.author}</div>
+              <div>{message.body}</div>
+            </div>
+          ))}
+          <div className="row">
+            <textarea value={agentDraft} onChange={(event) => setAgentDraft(event.target.value)} rows={3} placeholder="שאלה או בקשה לסוכן" />
+          </div>
+          <button className="primary" type="button" onClick={sendAgent}>שליחה לסוכן</button>
+        </aside>
+      </div>
+    </main>
+  );
+}

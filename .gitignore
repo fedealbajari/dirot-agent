@@ -1,0 +1,5 @@
+node_modules
+.next
+.pglite
+research/**/__pycache__/
+research/data/state.json

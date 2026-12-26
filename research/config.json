@@ -1,0 +1,26 @@
+{
+  "rooms": [4, 4.5],
+  "max_price": 12500,
+  "neighborhoods": [
+    "יד אליהו",
+    "ביצרון",
+    "ביצרון ורמת ישראל",
+    "רמת ישראל",
+    "תל חיים",
+    "נווה אליעזר",
+    "כפר שלם",
+    "נווה אליעזר וכפר שלם מזרח",
+    "נווה ברבור",
+    "כפר שלם מערב",
+    "נווה חן"
+  ],
+  "sources": ["yad2", "madlan", "homeless", "onmap", "facebook"],
+  "timezone": "Asia/Jerusalem",
+  "report_hour": 8,
+  "language": "he",
+  "price_benchmarks": {
+    "yad_eliyahu_4_room_signed": 8500,
+    "tel_aviv_4_room_median": 9950,
+    "source_note": "ממוצע שכירות חתומה ל־4 חדרים ביד אליהו לפי Piqline, מעודכן 25.12.2026; חציון תל אביב ל־4 חדרים לפי nadlan.gov.il"
+  }
+}

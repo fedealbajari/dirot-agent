@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "extractor": "agent",
+  "timezone": "Asia/Jerusalem",
+  "rooms": [4, 4.5],
+  "min_price": null,
+  "max_price": 12500,
+  "restrict_sources": false,
+  "missing_price": "keep_flag",
+  "neighborhood_page": "keep_every_card",
+  "city_page": "allowlist",
+  "projects": "keep_if_in_area_and_within_budget",
+  "duplicates": "keep_both_and_mark",
+  "incomplete_page": "record_gap_do_not_mark_removed",
+  "madlan_rooms": "also_open_unfiltered_neighborhood_page",
+  "neighborhoods": {
+    "יד אליהו": ["יד אליהו", "yad eliyahu"],
+    "ביצרון": ["ביצרון", "ביצרון ורמת ישראל", "רמת ישראל", "bitzaron", "ramat israel"],
+    "תל חיים": ["תל חיים", "tel haim"],
+    "נווה אליעזר וכפר שלם": [
+      "נווה אליעזר",
+      "כפר שלם",
+      "נווה אליעזר וכפר שלם מזרח",
+      "נווה ברבור",
+      "כפר שלם מערב",
+      "נווה חן",
+      "נוה חן",
+      "neve eliezer",
+      "kfar shalem",
+      "neve chen",
+      "neve hen"
+    ]
+  },
+  "sort": ["price", "neighborhood", "street", "floor"],
+  "price_benchmark_ils": 8500
+}
