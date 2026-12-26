@@ -50,7 +50,7 @@ export default function HomePage() {
     const response = await fetch("/api/board");
     if (!response.ok) {
       setError("לא הצלחתי לטעון את הלוח");
-      return;
+      return null;
     }
     const data = await response.json();
     setListings(data.listings);
@@ -58,6 +58,7 @@ export default function HomePage() {
     setNotes(data.notes);
     setMessages(data.messages);
     setUnlocked(Boolean(data.unlocked));
+    return data as { marks: Mark[] };
   }
 
   async function unlock() {
@@ -104,14 +105,12 @@ export default function HomePage() {
     [listings],
   );
 
-  function ourMarks(listingId: string) {
-    return marks.filter(
-      (mark) => mark.listing_id === listingId && (PEOPLE as readonly string[]).includes(mark.person),
-    );
+  function listingMarksFor(listingId: string, source: Mark[] = marks) {
+    return source.filter((mark) => mark.listing_id === listingId);
   }
 
-  function listingTab(listingId: string): Tab {
-    const listingMarks = ourMarks(listingId);
+  function listingTab(listingId: string, source: Mark[] = marks): Tab {
+    const listingMarks = listingMarksFor(listingId, source);
     if (listingMarks.some((mark) => isNoGoTag(mark.tag))) return "rejected";
     if (listingMarks.length > 0) return "tagged";
     return "main";
@@ -139,8 +138,17 @@ export default function HomePage() {
   }
 
   async function toggle(listingId: string, tag: string) {
-    if (!person || !unlocked) return;
-    if (await write("/api/marks", { person, listingId, tag })) await load();
+    if (!person) {
+      setError("בחרו שם כדי לסמן דירה.");
+      return;
+    }
+    if (!unlocked) {
+      setError("צריך סיסמה כדי לסמן דירה.");
+      return;
+    }
+    if (!(await write("/api/marks", { person, listingId, tag }))) return;
+    const data = await load();
+    if (data) setTab(listingTab(listingId, data.marks));
   }
 
   async function addNote(listingId: string) {
@@ -183,7 +191,6 @@ export default function HomePage() {
         </div>
       </header>
 
-      {error ? <p className="warn">{error}</p> : null}
       {!unlocked ? (
         <div className="who unlock">
           <input
@@ -200,6 +207,7 @@ export default function HomePage() {
 
       <div className="layout">
         <section>
+          {error ? <p className="warn">{error}</p> : null}
           <div className="tabs">
             <button type="button" className={tab === "main" ? "on" : ""} onClick={() => setTab("main")}>
               חדשות · {tabCounts.main}
