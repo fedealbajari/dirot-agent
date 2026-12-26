@@ -13,10 +13,13 @@ export const TAGS = [
 
 export const PEOPLE = ["אני", "בת הזוג"] as const;
 
+const RESERVED_NAMES = new Set(["הסוכן"]);
+
 export function cleanPerson(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const person = value.trim().slice(0, 40);
-  return person.length >= 1 ? person : null;
+  if (person.length < 1 || RESERVED_NAMES.has(person)) return null;
+  return person;
 }
 
 export function cleanText(value: unknown, max: number): string | null {

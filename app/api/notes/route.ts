@@ -1,5 +1,6 @@
 import { cleanPerson, cleanText } from "../../../lib/board";
-import { sql } from "../../../lib/db";
+import { ensureSeed, sql } from "../../../lib/db";
+import { listingExists, notesFull, tooManyWrites } from "../../../lib/limits";
 
 export const dynamic = "force-dynamic";
 
@@ -10,6 +11,16 @@ export async function POST(request: Request) {
   const listingId = typeof body?.listingId === "string" ? body.listingId : "";
   if (!person || !text || !/^L\d{3}$/.test(listingId)) {
     return Response.json({ error: "בקשה לא תקינה" }, { status: 400 });
+  }
+  if (tooManyWrites(request, person)) {
+    return Response.json({ error: "יותר מדי בקשות" }, { status: 429 });
+  }
+  await ensureSeed();
+  if (!(await listingExists(listingId))) {
+    return Response.json({ error: "בקשה לא תקינה" }, { status: 400 });
+  }
+  if (await notesFull(listingId)) {
+    return Response.json({ error: "הלוח מלא" }, { status: 429 });
   }
   const rows = await sql(
     "insert into notes (listing_id, person, body) values ($1, $2, $3) returning id, listing_id, person, body, created_at",
