@@ -13,6 +13,12 @@ export const TAGS = [
 
 export const PEOPLE = ["Federico", "Yulia"] as const;
 
+export const NO_GO_TAGS = ["לא מתאים", "יקר לנו", "אין ממ״ד", "אין מעלית", "רחוק מדי"] as const;
+
+export function isNoGoTag(tag: string): boolean {
+  return (NO_GO_TAGS as readonly string[]).includes(tag);
+}
+
 const NAME_ALIASES: Record<string, string> = {
   אני: "Federico",
   "בת הזוג": "Yulia",

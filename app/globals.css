@@ -37,6 +37,18 @@ h1 { margin: 0; font-size: 32px; letter-spacing: -0.03em; }
 }
 
 .layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.8fr); gap: 16px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.tabs button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+.tabs button.on {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
 .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .filters input, .filters select, textarea {
   border: 1px solid var(--line);
