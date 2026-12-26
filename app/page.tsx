@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { PEOPLE, TAGS, canonicalPerson } from "../lib/board";
+import { PEOPLE, TAGS, canonicalPerson, isNoGoTag } from "../lib/board";
 
 type Listing = {
   id: string;
@@ -13,7 +13,10 @@ type Listing = {
   price_missing: boolean;
   floor: string;
   size_sqm: number | null;
+  added_at: string;
 };
+
+type Tab = "main" | "tagged" | "rejected";
 
 type Mark = { listing_id: string; person: string; tag: string };
 type Note = { id: number; listing_id: string; person: string; body: string };
@@ -36,7 +39,7 @@ export default function HomePage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [query, setQuery] = useState("");
   const [area, setArea] = useState("הכל");
-  const [hideRejected, setHideRejected] = useState(false);
+  const [tab, setTab] = useState<Tab>("main");
   const [noteDraft, setNoteDraft] = useState<Record<string, string>>({});
   const [agentDraft, setAgentDraft] = useState("");
   const [password, setPassword] = useState("");
@@ -101,13 +104,32 @@ export default function HomePage() {
     [listings],
   );
 
+  function ourMarks(listingId: string) {
+    return marks.filter(
+      (mark) => mark.listing_id === listingId && (PEOPLE as readonly string[]).includes(mark.person),
+    );
+  }
+
+  function listingTab(listingId: string): Tab {
+    const listingMarks = ourMarks(listingId);
+    if (listingMarks.some((mark) => isNoGoTag(mark.tag))) return "rejected";
+    if (listingMarks.length > 0) return "tagged";
+    return "main";
+  }
+
   const visible = listings.filter((item) => {
+    if (listingTab(item.id) !== tab) return false;
     if (area !== "הכל" && item.neighborhood !== area) return false;
     const hay = `${item.street} ${item.neighborhood} ${item.source}`.toLowerCase();
     if (query && !hay.includes(query.trim().toLowerCase())) return false;
-    if (hideRejected && marks.some((mark) => mark.listing_id === item.id && mark.tag === "לא מתאים")) return false;
     return true;
   });
+
+  const tabCounts = {
+    main: listings.filter((item) => listingTab(item.id) === "main").length,
+    tagged: listings.filter((item) => listingTab(item.id) === "tagged").length,
+    rejected: listings.filter((item) => listingTab(item.id) === "rejected").length,
+  };
 
   function choose(name: string) {
     const clean = name.trim();
@@ -178,20 +200,31 @@ export default function HomePage() {
 
       <div className="layout">
         <section>
+          <div className="tabs">
+            <button type="button" className={tab === "main" ? "on" : ""} onClick={() => setTab("main")}>
+              חדשות · {tabCounts.main}
+            </button>
+            <button type="button" className={tab === "tagged" ? "on" : ""} onClick={() => setTab("tagged")}>
+              מסומנות · {tabCounts.tagged}
+            </button>
+            <button type="button" className={tab === "rejected" ? "on" : ""} onClick={() => setTab("rejected")}>
+              לא מתאימות · {tabCounts.rejected}
+            </button>
+          </div>
           <div className="filters">
             <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="חיפוש רחוב או שכונה" />
             <select value={area} onChange={(event) => setArea(event.target.value)}>
               {areas.map((item) => <option key={item}>{item}</option>)}
             </select>
-            <button type="button" className={hideRejected ? "on" : ""} onClick={() => setHideRejected((value) => !value)}>
-              להסתיר לא מתאים
-            </button>
             <span className="sub">{visible.length} דירות</span>
           </div>
 
           {visible.map((item) => {
             const listingMarks = marks.filter((mark) => mark.listing_id === item.id);
-            const rejected = listingMarks.some((mark) => mark.tag === "לא מתאים");
+            const rejected = listingTab(item.id) === "rejected";
+            const added = item.added_at
+              ? new Date(item.added_at).toLocaleDateString("he-IL", { timeZone: "Asia/Jerusalem" })
+              : "";
             return (
               <article className={rejected ? "card rejected" : "card"} key={item.id}>
                 <div className="top">
@@ -202,6 +235,7 @@ export default function HomePage() {
                       {item.floor ? ` · קומה ${item.floor}` : ""}
                       {item.size_sqm ? ` · ${item.size_sqm} מ״ר` : ""}
                       {` · ${SOURCE[item.source] ?? item.source}`}
+                      {added ? ` · נוסף ${added}` : ""}
                     </div>
                   </div>
                   <div className="price">{item.price_missing || item.price == null ? "מחיר חסר" : `${item.price.toLocaleString("he-IL")} ₪`}</div>
