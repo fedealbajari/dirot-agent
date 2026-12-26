@@ -1,6 +1,7 @@
 import { cleanPerson, cleanText } from "../../../lib/board";
 import { ensureSeed, sql } from "../../../lib/db";
 import { messagesFull, tooManyWrites } from "../../../lib/limits";
+import { requireWriteSession } from "../../../lib/password";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +13,8 @@ export async function POST(request: Request) {
     return Response.json({ error: "בקשה לא תקינה" }, { status: 400 });
   }
   await ensureSeed();
+  const locked = await requireWriteSession(request);
+  if (locked) return locked;
   if (await tooManyWrites()) {
     return Response.json({ error: "יותר מדי בקשות" }, { status: 429 });
   }

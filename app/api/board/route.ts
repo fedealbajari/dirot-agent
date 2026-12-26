@@ -1,9 +1,11 @@
 import { ensureSeed, sql } from "../../../lib/db";
+import { hasWriteSession } from "../../../lib/password";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(request: Request) {
   await ensureSeed();
+  const unlocked = await hasWriteSession(request);
   const listings = await sql("select * from listings order by price nulls last, neighborhood, street");
   for (const listing of listings) {
     const name = String(listing.neighborhood ?? "");
@@ -14,7 +16,7 @@ export async function GET() {
   const notes = await sql("select id, listing_id, person, body, created_at from notes order by created_at");
   const messages = await sql("select id, author, body, created_at from messages order by created_at");
   return Response.json(
-    { listings, marks, notes, messages },
-    { headers: { "cache-control": "no-store" } },
+    { listings, marks, notes, messages, unlocked },
+    { headers: { "cache-control": "private, no-store" } },
   );
 }
