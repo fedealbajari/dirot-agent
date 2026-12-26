@@ -1,6 +1,7 @@
 import { cleanPerson, TAGS } from "../../../lib/board";
 import { ensureSeed, sql } from "../../../lib/db";
 import { listingExists, marksFull, tooManyWrites } from "../../../lib/limits";
+import { requireWriteSession } from "../../../lib/password";
 
 export const dynamic = "force-dynamic";
 
@@ -12,10 +13,12 @@ export async function POST(request: Request) {
   if (!person || !/^L\d{3}$/.test(listingId) || !TAGS.includes(tag as (typeof TAGS)[number])) {
     return Response.json({ error: "בקשה לא תקינה" }, { status: 400 });
   }
-  if (tooManyWrites(request, person)) {
+  await ensureSeed();
+  const locked = await requireWriteSession(request);
+  if (locked) return locked;
+  if (await tooManyWrites()) {
     return Response.json({ error: "יותר מדי בקשות" }, { status: 429 });
   }
-  await ensureSeed();
   if (!(await listingExists(listingId))) {
     return Response.json({ error: "בקשה לא תקינה" }, { status: 400 });
   }

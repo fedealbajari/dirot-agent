@@ -39,6 +39,8 @@ export default function HomePage() {
   const [hideRejected, setHideRejected] = useState(false);
   const [noteDraft, setNoteDraft] = useState<Record<string, string>>({});
   const [agentDraft, setAgentDraft] = useState("");
+  const [password, setPassword] = useState("");
+  const [unlocked, setUnlocked] = useState(false);
   const [error, setError] = useState("");
 
   async function load() {
@@ -52,6 +54,39 @@ export default function HomePage() {
     setMarks(data.marks);
     setNotes(data.notes);
     setMessages(data.messages);
+    setUnlocked(Boolean(data.unlocked));
+  }
+
+  async function unlock() {
+    const response = await fetch("/api/unlock", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ password }),
+    });
+    if (!response.ok) {
+      const data = await response.json().catch(() => null);
+      setError(data?.error ?? "לא הצלחתי לפתוח את הכתיבה");
+      return;
+    }
+    setPassword("");
+    setError("");
+    await load();
+  }
+
+  async function write(path: string, payload: unknown): Promise<boolean> {
+    const response = await fetch(path, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) {
+      const data = await response.json().catch(() => null);
+      setError(data?.error ?? "השמירה נכשלה");
+      if (response.status === 401) setUnlocked(false);
+      return false;
+    }
+    setError("");
+    return true;
   }
 
   useEffect(() => {
@@ -82,35 +117,22 @@ export default function HomePage() {
   }
 
   async function toggle(listingId: string, tag: string) {
-    if (!person) return;
-    await fetch("/api/marks", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ person, listingId, tag }),
-    });
-    await load();
+    if (!person || !unlocked) return;
+    if (await write("/api/marks", { person, listingId, tag })) await load();
   }
 
   async function addNote(listingId: string) {
     const body = (noteDraft[listingId] ?? "").trim();
-    if (!person || !body) return;
-    await fetch("/api/notes", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ person, listingId, body }),
-    });
+    if (!person || !unlocked || !body) return;
+    if (!(await write("/api/notes", { person, listingId, body }))) return;
     setNoteDraft((current) => ({ ...current, [listingId]: "" }));
     await load();
   }
 
   async function sendAgent() {
     const body = agentDraft.trim();
-    if (!person || !body) return;
-    await fetch("/api/messages", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ person, body }),
-    });
+    if (!person || !unlocked || !body) return;
+    if (!(await write("/api/messages", { person, body }))) return;
     setAgentDraft("");
     await load();
   }
@@ -140,7 +162,19 @@ export default function HomePage() {
       </header>
 
       {error ? <p className="warn">{error}</p> : null}
+      {!unlocked ? (
+        <div className="who unlock">
+          <input
+            type="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            placeholder="סיסמה לכתיבה"
+          />
+          <button className="primary" type="button" onClick={unlock}>פתיחה</button>
+        </div>
+      ) : null}
       {!person ? <p className="sub">בחרו שם כדי לסמן דירה או לכתוב הערה.</p> : null}
+      {person && !unlocked ? <p className="sub">צריך סיסמה כדי לסמן, לכתוב הערה או לשלוח הודעה.</p> : null}
 
       <div className="layout">
         <section>
