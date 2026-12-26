@@ -65,6 +65,8 @@ h1 { margin: 0; font-size: 32px; letter-spacing: -0.03em; }
   margin-bottom: 10px;
 }
 .card.rejected { opacity: 0.62; }
+.cover { width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; display: block; background: var(--accent-soft); }
+.source-link { color: var(--accent); font-weight: 700; }
 .top { display: flex; justify-content: space-between; gap: 12px; }
 .price { font-size: 22px; font-weight: 700; }
 .meta { color: var(--muted); margin-top: 4px; }

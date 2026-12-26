@@ -19,6 +19,29 @@ export function isNoGoTag(tag: string): boolean {
   return (NO_GO_TAGS as readonly string[]).includes(tag);
 }
 
+const SOURCE_HOSTS: Record<string, readonly string[]> = {
+  yad2: ["yad2.co.il", "www.yad2.co.il"],
+  madlan: ["madlan.co.il", "www.madlan.co.il"],
+  onmap: ["onmap.co.il", "www.onmap.co.il"],
+};
+
+export function safeListingUrl(source: string, value: unknown): string | null {
+  if (typeof value !== "string" || value.trim() === "") return null;
+  try {
+    const url = new URL(value);
+    const hosts = SOURCE_HOSTS[source] ?? [];
+    if (url.protocol !== "https:" || !hosts.includes(url.hostname)) return null;
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+export function safeImagePath(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  return /^\/listings\/L\d{3}\.(jpg|jpeg|png|webp)$/.test(value) ? value : null;
+}
+
 const NAME_ALIASES: Record<string, string> = {
   אני: "Federico",
   "בת הזוג": "Yulia",
