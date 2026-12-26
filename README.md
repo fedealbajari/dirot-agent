@@ -15,6 +15,10 @@ npm run dev
 
 הכללים נמצאים ב־`research/RULES.md`.
 
+## חיפוש בוקר
+
+הריצה היומית ב־08:00 Asia/Jerusalem מתוארת ב־`research/MORNING.md`.
+
 ## דוח טלגרם
 
 אחרי בדיקת המקורות ועדכון הלוח:
