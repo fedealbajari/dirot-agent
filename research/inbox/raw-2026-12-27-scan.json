@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-12-27 21:49 Asia/Jerusalem",
+  "pages": [
+    {"page": "yad2-yad-eliyahu", "url": "https://www.yad2.co.il/realestate/rent?topArea=2&area=1&city=5000&neighborhood=206&property=1&minRooms=4&maxRooms=4.5", "status": "opened", "stated_count": 31, "cards_read": 31},
+    {"page": "yad2-neve-chen", "url": "https://www.yad2.co.il/realestate/rent?topArea=2&area=1&city=5000&neighborhood=207&property=1&minRooms=4&maxRooms=4.5", "status": "opened", "stated_count": 9, "cards_read": 9},
+    {"page": "yad2-neve-barbur", "url": "https://www.yad2.co.il/realestate/rent?topArea=2&area=1&city=5000&neighborhood=208&property=1&minRooms=4&maxRooms=4.5", "status": "opened", "stated_count": 1, "cards_read": 1},
+    {"page": "yad2-neve-eliezer", "url": "https://www.yad2.co.il/realestate/rent?topArea=2&area=1&city=5000&neighborhood=209&property=1&minRooms=4&maxRooms=4.5", "status": "opened", "stated_count": 7, "cards_read": 7},
+    {"page": "yad2-tel-haim", "url": "https://www.yad2.co.il/realestate/rent?topArea=2&area=1&city=5000&neighborhood=318&property=1&minRooms=4&maxRooms=4.5", "status": "opened", "stated_count": 30, "cards_read": 30},
+    {"page": "yad2-bitzaron", "url": "https://www.yad2.co.il/realestate/rent?topArea=2&area=1&city=5000&neighborhood=486&property=1&minRooms=4&maxRooms=4.5", "status": "opened", "stated_count": 7, "cards_read": 7},
+    {"page": "madlan-yad-eliyahu-4", "status": "opened", "stated_count": 10, "note": "Extract was incomplete. Cards read were fewer than the stated count."},
+    {"page": "madlan-yad-eliyahu-unfiltered", "status": "opened", "stated_count": 32, "note": "Extract was incomplete."},
+    {"page": "madlan-yad-eliyahu-4.5", "status": "opened", "stated_count": 2, "note": "One card was read."},
+    {"page": "madlan-bitzaron-4", "status": "opened", "stated_count": 4, "note": "Extract was incomplete."},
+    {"page": "madlan-bitzaron-unfiltered", "status": "opened", "stated_count": 8, "note": "Extract was incomplete."},
+    {"page": "madlan-tel-haim-4", "status": "opened", "stated_count": 13, "note": "Extract was incomplete."},
+    {"page": "madlan-tel-haim-unfiltered", "status": "opened", "stated_count": 18, "note": "Extract was incomplete."},
+    {"page": "madlan-kfar-shalem-4", "status": "opened", "stated_count": 7, "note": "Extract was incomplete."},
+    {"page": "madlan-kfar-shalem-unfiltered", "status": "opened", "stated_count": 43, "note": "Extract was incomplete."},
+    {"page": "madlan-neve-chen", "status": "opened", "note": "The neighborhood page opened and showed no matching cards."},
+    {"page": "madlan-neve-eliezer-4", "status": "opened", "note": "The neighborhood page opened and showed no matching cards."},
+    {"page": "onmap-tel-aviv", "url": "https://www.onmap.co.il/search/homes/rent/tel-aviv-yafo", "status": "opened", "note": "City page. The only allowed-neighborhood 4-room card read was דרך הטייסים 10, תל חיים."},
+    {"page": "homeless", "status": "opened", "note": "The rent board opened, but the neighborhood and room filters did not apply. No matching card with a listing URL was kept."},
+    {"page": "facebook", "status": "not checked", "note": "Marketplace and group pages required login or timed out."}
+  ],
+  "dropped": [
+    {"token": "o3rblv5u", "reason": "Opened listing asks for a roommate; two roommates stay."},
+    {"token": "tiem0vjv", "reason": "Opened listing is one room in a shared apartment."},
+    {"token": "t0kljsz4", "rule": "R5", "reason": "Price 12700 is above 12500."},
+    {"token": "s6kfu7tg", "rule": "R5", "reason": "Price 12950 is above 12500."},
+    {"id": "L043", "reason": "Opened Madlan listing page said the ad was removed."}
+  ],
+  "board_updates": [
+    "L007 price updated from 7200 to 6900.",
+    "L021 listing URL set to https://www.yad2.co.il/realestate/item/w2pw161h.",
+    "L040 price updated from 10000 to 9500.",
+    "L043 removed after the Madlan listing page said the ad was removed.",
+    "New Yad2 and Madlan listings from pages opened in this pass were added with new ids."
+  ]
+}
