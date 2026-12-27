@@ -13,6 +13,9 @@ export const TAGS = [
 
 export const PEOPLE = ["Federico", "Yulia"] as const;
 
+export const PRICE_BENCHMARK = 8500;
+export const PRICE_BENCHMARK_LABEL = "ממוצע שכירות חתומה ל־4 חדרים ביד אליהו";
+
 export const NO_GO_TAGS = ["לא מתאים", "יקר לנו", "אין ממ״ד", "אין מעלית", "רחוק מדי"] as const;
 
 export function isNoGoTag(tag: string): boolean {

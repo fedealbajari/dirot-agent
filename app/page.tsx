@@ -1,7 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { PEOPLE, TAGS, canonicalPerson, isNoGoTag, safeImagePath, safeListingUrl } from "../lib/board";
+import {
+  PEOPLE,
+  PRICE_BENCHMARK,
+  PRICE_BENCHMARK_LABEL,
+  TAGS,
+  canonicalPerson,
+  isNoGoTag,
+  safeImagePath,
+  safeListingUrl,
+} from "../lib/board";
 
 type Listing = {
   id: string;
@@ -16,7 +25,41 @@ type Listing = {
   added_at: string;
   listing_url: string | null;
   image_path: string | null;
+  previous_price: number | null;
+  previous_price_missing: boolean | null;
+  price_changed_at: string | null;
 };
+
+function money(value: number) {
+  return `${value.toLocaleString("he-IL")} ₪`;
+}
+
+function priceNow(item: Listing) {
+  return item.price_missing || item.price == null ? null : Number(item.price);
+}
+
+function priceBefore(item: Listing) {
+  if (!item.price_changed_at) return undefined;
+  if (item.previous_price_missing || item.previous_price == null) return null;
+  return Number(item.previous_price);
+}
+
+function sameApartment(left: Listing, right: Listing) {
+  return (
+    left.id !== right.id &&
+    left.neighborhood === right.neighborhood &&
+    left.street === right.street &&
+    String(left.rooms) === String(right.rooms) &&
+    String(left.floor) === String(right.floor) &&
+    String(left.size_sqm ?? "") === String(right.size_sqm ?? "")
+  );
+}
+
+function isRecent(addedAt: string) {
+  const added = new Date(addedAt).getTime();
+  if (Number.isNaN(added)) return false;
+  return Date.now() - added < 24 * 60 * 60 * 1000;
+}
 
 type Tab = "main" | "tagged" | "rejected";
 
@@ -149,8 +192,7 @@ export default function HomePage() {
       return;
     }
     if (!(await write("/api/marks", { person, listingId, tag }))) return;
-    const data = await load();
-    if (data) setTab(listingTab(listingId, data.marks));
+    await load();
   }
 
   async function addNote(listingId: string) {
@@ -238,6 +280,13 @@ export default function HomePage() {
             const listingUrl = safeListingUrl(item.source, item.listing_url);
             const imagePath = safeImagePath(item.image_path);
             const sourceName = SOURCE[item.source] ?? item.source;
+            const currentPrice = priceNow(item);
+            const earlierPrice = priceBefore(item);
+            const perSqm =
+              currentPrice != null && item.size_sqm ? Math.round(currentPrice / Number(item.size_sqm)) : null;
+            const benchmarkDelta =
+              currentPrice == null ? null : Math.round(((currentPrice - PRICE_BENCHMARK) / PRICE_BENCHMARK) * 100);
+            const twins = listings.filter((other) => sameApartment(item, other));
             return (
               <article className={rejected ? "card rejected" : "card"} key={item.id}>
                 {imagePath ? (
@@ -268,7 +317,42 @@ export default function HomePage() {
                       {added ? ` · נוסף ${added}` : ""}
                     </div>
                   </div>
-                  <div className="price">{item.price_missing || item.price == null ? "מחיר חסר" : `${item.price.toLocaleString("he-IL")} ₪`}</div>
+                  <div className="price-block">
+                    <div className="price">{currentPrice == null ? "מחיר חסר" : money(currentPrice)}</div>
+                    {earlierPrice !== undefined ? (
+                      <div className={earlierPrice != null && currentPrice != null && currentPrice < earlierPrice ? "delta down" : "delta"}>
+                        {earlierPrice == null || currentPrice == null
+                          ? "המחיר עודכן"
+                          : currentPrice < earlierPrice
+                            ? `ירד ב־${money(earlierPrice - currentPrice)}`
+                            : currentPrice > earlierPrice
+                              ? `עלה ב־${money(currentPrice - earlierPrice)}`
+                              : "המחיר עודכן"}
+                        {earlierPrice != null ? ` · קודם ${money(earlierPrice)}` : ""}
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
+                <div className="signals">
+                  {isRecent(item.added_at) ? <span className="signal new">חדשה בלוח</span> : null}
+                  {benchmarkDelta != null ? (
+                    <span className="signal">
+                      {benchmarkDelta === 0
+                        ? `תואם ל${PRICE_BENCHMARK_LABEL}`
+                        : benchmarkDelta < 0
+                          ? `נמוך ב־${Math.abs(benchmarkDelta)}% מ${PRICE_BENCHMARK_LABEL}`
+                          : `גבוה ב־${benchmarkDelta}% מ${PRICE_BENCHMARK_LABEL}`}
+                    </span>
+                  ) : (
+                    <span className="signal">אין מחיר להשוואה</span>
+                  )}
+                  {perSqm != null ? <span className="signal">{money(perSqm)} למ״ר</span> : null}
+                  {!listingUrl ? <span className="signal warn-signal">אין קישור למודעה</span> : null}
+                  {twins.map((twin) => (
+                    <span className="signal" key={twin.id}>
+                      אותה דירה גם ב{SOURCE[twin.source] ?? twin.source}
+                    </span>
+                  ))}
                 </div>
                 <div className="tags">
                   {TAGS.map((tag) => {
