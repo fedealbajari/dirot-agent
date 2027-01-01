@@ -11,6 +11,7 @@ import {
   safeImagePath,
   safeListingUrl,
 } from "../lib/board";
+import { FEATURES, featureText, readFeatures, type FeatureKey } from "../lib/features";
 
 type Listing = {
   id: string;
@@ -28,6 +29,7 @@ type Listing = {
   previous_price: number | null;
   previous_price_missing: boolean | null;
   price_changed_at: string | null;
+  features: unknown;
 };
 
 function money(value: number) {
@@ -90,6 +92,8 @@ export default function HomePage() {
   const [password, setPassword] = useState("");
   const [unlocked, setUnlocked] = useState(false);
   const [error, setError] = useState("");
+  const [requiredFeatures, setRequiredFeatures] = useState<FeatureKey[]>([]);
+  const [markOpen, setMarkOpen] = useState<string | null>(null);
 
   async function load() {
     const response = await fetch("/api/board");
@@ -166,6 +170,8 @@ export default function HomePage() {
     if (area !== "הכל" && item.neighborhood !== area) return false;
     const hay = `${item.street} ${item.neighborhood} ${item.source}`.toLowerCase();
     if (query && !hay.includes(query.trim().toLowerCase())) return false;
+    const features = readFeatures(item.features);
+    if (requiredFeatures.some((key) => features[key] !== "yes")) return false;
     return true;
   });
 
@@ -270,6 +276,27 @@ export default function HomePage() {
             </select>
             <span className="sub">{visible.length} דירות</span>
           </div>
+          <div className="feature-filters">
+            {FEATURES.map((feature) => {
+              const on = requiredFeatures.includes(feature.key);
+              return (
+                <button
+                  key={feature.key}
+                  type="button"
+                  className={on ? "on" : ""}
+                  onClick={() =>
+                    setRequiredFeatures((current) =>
+                      current.includes(feature.key)
+                        ? current.filter((key) => key !== feature.key)
+                        : [...current, feature.key],
+                    )
+                  }
+                >
+                  {feature.label}
+                </button>
+              );
+            })}
+          </div>
 
           {visible.map((item) => {
             const listingMarks = marks.filter((mark) => mark.listing_id === item.id);
@@ -287,6 +314,8 @@ export default function HomePage() {
             const benchmarkDelta =
               currentPrice == null ? null : Math.round(((currentPrice - PRICE_BENCHMARK) / PRICE_BENCHMARK) * 100);
             const twins = listings.filter((other) => sameApartment(item, other));
+            const features = readFeatures(item.features);
+            const marksOpen = markOpen === item.id;
             return (
               <article className={rejected ? "card rejected" : "card"} key={item.id}>
                 {imagePath ? (
@@ -354,8 +383,11 @@ export default function HomePage() {
                     </span>
                   ))}
                 </div>
+                <p className="features">
+                  {FEATURES.map((feature) => featureText(feature.label, features[feature.key], feature.feminine)).join(" · ")}
+                </p>
                 <div className="tags">
-                  {TAGS.map((tag) => {
+                  {TAGS.filter((tag) => marksOpen || listingMarks.some((mark) => mark.tag === tag)).map((tag) => {
                     const mine = listingMarks.some((mark) => mark.person === person && mark.tag === tag);
                     const others = listingMarks.filter((mark) => mark.tag === tag).map((mark) => mark.person);
                     return (
@@ -370,6 +402,13 @@ export default function HomePage() {
                       </button>
                     );
                   })}
+                  <button
+                    type="button"
+                    className="tag"
+                    onClick={() => setMarkOpen(marksOpen ? null : item.id)}
+                  >
+                    {marksOpen ? "סגירה" : "סימון"}
+                  </button>
                 </div>
                 <div className="notes">
                   {notes.filter((note) => note.listing_id === item.id).map((note) => (

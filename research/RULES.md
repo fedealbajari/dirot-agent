@@ -26,6 +26,10 @@ Facebook and other social sources are checked when the page can be opened. If th
 
 Record only fields printed on the opened page: source, neighborhood, street, rooms, price or `price missing`, floor, size, listing URL, page URL, page scope, and check time in Asia/Jerusalem.
 
+Also record ממ״ד, מקלט, מרפסת, מעלית, חניה, and מחסן from the opened listing page. Each feature is `yes` when the page says it is present, `no` when the page says it is absent, and `unknown` when the page does not say. A missing mention is `unknown`, not `no`.
+
+On Yad2, "מה יש בנכס" is a checklist. A dark item is present and a gray item is absent. The listing fields `חניות` and balcony count are also page statements. On Madlan, record a feature from "יתרונות הנכס", the description, or a stated size such as `מרפסת 12 מ״ר`. Do not treat the repeated "מפרט מלא" catalog as proof that a feature is present.
+
 ## R5. Rooms and price
 
 Keep rooms 4 or 4.5 only.

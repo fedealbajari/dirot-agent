@@ -4,6 +4,7 @@ import { PGlite } from "@electric-sql/pglite";
 import pg from "pg";
 import listings from "../data/listings.json";
 import { safeImagePath, safeListingUrl } from "./board";
+import { readFeatures } from "./features";
 
 const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
 const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
@@ -51,6 +52,7 @@ async function startLocal(): Promise<PGlite> {
 type SeedListing = (typeof listings)[number] & {
   listing_url?: string | null;
   image_path?: string | null;
+  features?: unknown;
 };
 
 function samePrice(
@@ -75,8 +77,8 @@ async function syncListings() {
     const priceChanged = previous != null && !samePrice(previous, row);
     await sql(
       `insert into listings
-        (id, source, neighborhood, street, rooms, price, price_missing, floor, size_sqm, project, page_scope, listing_url, image_path)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
+        (id, source, neighborhood, street, rooms, price, price_missing, floor, size_sqm, project, page_scope, listing_url, image_path, features)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$15::jsonb)
        on conflict (id) do update set
          source = excluded.source,
          neighborhood = excluded.neighborhood,
@@ -92,7 +94,8 @@ async function syncListings() {
          project = excluded.project,
          page_scope = excluded.page_scope,
          listing_url = excluded.listing_url,
-         image_path = excluded.image_path`,
+         image_path = excluded.image_path,
+         features = excluded.features`,
       [
         row.id,
         row.source,
@@ -108,6 +111,7 @@ async function syncListings() {
         safeListingUrl(row.source, row.listing_url),
         safeImagePath(row.image_path),
         priceChanged,
+        JSON.stringify(readFeatures(row.features)),
       ],
     );
   }

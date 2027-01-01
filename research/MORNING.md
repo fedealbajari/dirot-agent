@@ -14,7 +14,7 @@ This is the run a daily automation starts at 08:00 Asia/Jerusalem on `fedealbaja
 1. Start from the latest `main`.
 2. Follow `research/RULES.md`. Open the required search pages. Record a failed or unopened page as not checked. Do not treat it as zero listings.
 3. Keep only listings with 4 or 4.5 rooms, rent at most 12,500 ILS, and an allowed neighborhood.
-4. Update `data/listings.json` and cover photos only from pages opened in this run. Keep existing listing ids stable so marks stay attached.
+4. Update `data/listings.json` and cover photos only from pages opened in this run. Keep existing listing ids stable so marks stay attached. Open each kept listing page and record ממ״ד, מקלט, מרפסת, מעלית, חניה, and מחסן as `yes`, `no`, or `unknown`.
 5. Commit the listing update, open a pull request, and after it lands on `main`, publish the apartment board so the live site matches the search.
 6. Send the Telegram report only after the board data for this run is ready:
 
