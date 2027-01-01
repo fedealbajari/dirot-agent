@@ -53,10 +53,26 @@ type SeedListing = (typeof listings)[number] & {
   image_path?: string | null;
 };
 
+function samePrice(
+  left: { price: number | null; price_missing: boolean },
+  right: { price: number | null; price_missing: boolean },
+) {
+  const leftMissing = Boolean(left.price_missing) || left.price == null;
+  const rightMissing = Boolean(right.price_missing) || right.price == null;
+  if (leftMissing || rightMissing) return leftMissing && rightMissing;
+  return Number(left.price) === Number(right.price);
+}
+
 async function syncListings() {
   const wanted = new Set<string>();
   for (const row of listings as SeedListing[]) {
     wanted.add(row.id);
+    const current = await sql<{ price: number | null; price_missing: boolean }>(
+      "select price, price_missing from listings where id = $1",
+      [row.id],
+    );
+    const previous = current[0];
+    const priceChanged = previous != null && !samePrice(previous, row);
     await sql(
       `insert into listings
         (id, source, neighborhood, street, rooms, price, price_missing, floor, size_sqm, project, page_scope, listing_url, image_path)
@@ -66,6 +82,9 @@ async function syncListings() {
          neighborhood = excluded.neighborhood,
          street = excluded.street,
          rooms = excluded.rooms,
+         previous_price = case when $14 then listings.price else listings.previous_price end,
+         previous_price_missing = case when $14 then listings.price_missing else listings.previous_price_missing end,
+         price_changed_at = case when $14 then now() else listings.price_changed_at end,
          price = excluded.price,
          price_missing = excluded.price_missing,
          floor = excluded.floor,
@@ -88,6 +107,7 @@ async function syncListings() {
         row.page_scope,
         safeListingUrl(row.source, row.listing_url),
         safeImagePath(row.image_path),
+        priceChanged,
       ],
     );
   }

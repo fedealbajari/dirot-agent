@@ -68,7 +68,20 @@ h1 { margin: 0; font-size: 32px; letter-spacing: -0.03em; }
 .cover { width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; display: block; background: var(--accent-soft); }
 .source-link { color: var(--accent); font-weight: 700; }
 .top { display: flex; justify-content: space-between; gap: 12px; }
+.price-block { text-align: left; }
 .price { font-size: 22px; font-weight: 700; }
+.delta { margin-top: 4px; color: var(--warn); font-size: 13px; font-weight: 700; }
+.delta.down { color: var(--accent); }
+.signals { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.signal {
+  border: 1px solid var(--line);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+.signal.new { background: #efe4c8; }
+.warn-signal { color: var(--warn); background: #f8ebe6; }
 .meta { color: var(--muted); margin-top: 4px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .tag { padding: 6px 10px; }
