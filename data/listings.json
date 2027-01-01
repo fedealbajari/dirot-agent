@@ -12,7 +12,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/r26or8xd",
-    "image_path": "/listings/L055.jpg"
+    "image_path": "/listings/L055.jpg",
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "unknown",
+      "elevator": "yes",
+      "parking": "unknown",
+      "storage": "no"
+    }
   },
   {
     "id": "L056",
@@ -27,7 +35,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/39kvd2xa",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "yes",
+      "elevator": "no",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L062",
@@ -42,7 +58,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/s634lmjt",
-    "image_path": "/listings/L062.jpg"
+    "image_path": "/listings/L062.jpg",
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "yes",
+      "elevator": "no",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L045",
@@ -57,7 +81,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.madlan.co.il/listings/1BfS7joQLgH",
-    "image_path": "/listings/L045.jpg"
+    "image_path": "/listings/L045.jpg",
+    "features": {
+      "mamad": "unknown",
+      "shelter": "unknown",
+      "balcony": "unknown",
+      "elevator": "unknown",
+      "parking": "unknown",
+      "storage": "unknown"
+    }
   },
   {
     "id": "L067",
@@ -72,7 +104,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/g2c3imay",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "unknown",
+      "shelter": "unknown",
+      "balcony": "unknown",
+      "elevator": "unknown",
+      "parking": "unknown",
+      "storage": "unknown"
+    }
   },
   {
     "id": "L025",
@@ -87,7 +127,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/c7oz5cd9",
-    "image_path": "/listings/L025.jpg"
+    "image_path": "/listings/L025.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L059",
@@ -102,7 +150,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/tehxthd1",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L057",
@@ -117,7 +173,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/h5aktc1z",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "no",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L053",
@@ -132,7 +196,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/7mw9ibfm",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "unknown",
+      "elevator": "yes",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L001",
@@ -147,7 +219,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/ci7cojsj",
-    "image_path": "/listings/L001.jpg"
+    "image_path": "/listings/L001.jpg",
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "unknown",
+      "elevator": "no",
+      "parking": "unknown",
+      "storage": "no"
+    }
   },
   {
     "id": "L048",
@@ -162,7 +242,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/0ciczu0d",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "unknown",
+      "elevator": "no",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L002",
@@ -177,7 +265,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/g40czvo0",
-    "image_path": "/listings/L002.jpg"
+    "image_path": "/listings/L002.jpg",
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "unknown",
+      "elevator": "no",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L063",
@@ -192,7 +288,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/9u3m6115",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "unknown",
+      "shelter": "unknown",
+      "balcony": "unknown",
+      "elevator": "unknown",
+      "parking": "unknown",
+      "storage": "unknown"
+    }
   },
   {
     "id": "L066",
@@ -207,7 +311,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/g8l96ex2",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "unknown",
+      "elevator": "no",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L013",
@@ -222,7 +334,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/i00xarz4",
-    "image_path": "/listings/L013.jpg"
+    "image_path": "/listings/L013.jpg",
+    "features": {
+      "mamad": "no",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "no",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L003",
@@ -237,7 +357,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/scuqw36p",
-    "image_path": "/listings/L003.jpg"
+    "image_path": "/listings/L003.jpg",
+    "features": {
+      "mamad": "unknown",
+      "shelter": "unknown",
+      "balcony": "unknown",
+      "elevator": "unknown",
+      "parking": "unknown",
+      "storage": "unknown"
+    }
   },
   {
     "id": "L058",
@@ -252,7 +380,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/zw4kon8g",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L007",
@@ -267,7 +403,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/yadhb60q",
-    "image_path": "/listings/L007.jpg"
+    "image_path": "/listings/L007.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "unknown",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L049",
@@ -282,7 +426,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/nl8z2bo0",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "unknown",
+      "elevator": "no",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L064",
@@ -297,7 +449,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/qn0nodhm",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L052",
@@ -312,7 +472,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/g7osuzox",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "yes",
+      "elevator": "no",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L098",
@@ -327,7 +495,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.madlan.co.il/listings/fGF05gR9YYY",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "unknown",
+      "shelter": "unknown",
+      "balcony": "yes",
+      "elevator": "unknown",
+      "parking": "unknown",
+      "storage": "unknown"
+    }
   },
   {
     "id": "L047",
@@ -342,7 +518,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/ah3ym7o4",
-    "image_path": "/listings/L047.jpg"
+    "image_path": "/listings/L047.jpg",
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "unknown",
+      "elevator": "no",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L051",
@@ -357,7 +541,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/uix54dnz",
-    "image_path": "/listings/L051.jpg"
+    "image_path": "/listings/L051.jpg",
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "yes",
+      "elevator": "no",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L004",
@@ -372,7 +564,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/cqcyrhf3",
-    "image_path": "/listings/L004.jpg"
+    "image_path": "/listings/L004.jpg",
+    "features": {
+      "mamad": "no",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "no",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L005",
@@ -387,7 +587,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/pnn9sx8h",
-    "image_path": "/listings/L005.jpg"
+    "image_path": "/listings/L005.jpg",
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L030",
@@ -402,7 +610,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/83oxs51w",
-    "image_path": "/listings/L030.jpg"
+    "image_path": "/listings/L030.jpg",
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L006",
@@ -417,7 +633,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/vxa1xett",
-    "image_path": "/listings/L006.jpg"
+    "image_path": "/listings/L006.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "unknown",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L099",
@@ -432,7 +656,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.madlan.co.il/listings/JmizotjZ5FK",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "unknown",
+      "balcony": "unknown",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "unknown"
+    }
   },
   {
     "id": "L008",
@@ -447,7 +679,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/5uc8zioe",
-    "image_path": "/listings/L008.jpg"
+    "image_path": "/listings/L008.jpg",
+    "features": {
+      "mamad": "no",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "no",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L010",
@@ -462,7 +702,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/fy5gapdb",
-    "image_path": "/listings/L010.jpg"
+    "image_path": "/listings/L010.jpg",
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "yes",
+      "elevator": "no",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L011",
@@ -477,7 +725,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/7mhab12n",
-    "image_path": "/listings/L011.jpg"
+    "image_path": "/listings/L011.jpg",
+    "features": {
+      "mamad": "no",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "no",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L012",
@@ -492,7 +748,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/4t7fd1xa",
-    "image_path": "/listings/L012.jpg"
+    "image_path": "/listings/L012.jpg",
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "unknown",
+      "elevator": "no",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L032",
@@ -507,7 +771,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.madlan.co.il/listings/ukw2NamYSER",
-    "image_path": "/listings/L032.jpg"
+    "image_path": "/listings/L032.jpg",
+    "features": {
+      "mamad": "unknown",
+      "shelter": "unknown",
+      "balcony": "unknown",
+      "elevator": "unknown",
+      "parking": "unknown",
+      "storage": "unknown"
+    }
   },
   {
     "id": "L009",
@@ -522,7 +794,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/01akkpay",
-    "image_path": "/listings/L009.jpg"
+    "image_path": "/listings/L009.jpg",
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "unknown",
+      "elevator": "no",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L065",
@@ -537,7 +817,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/8om93vvm",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L054",
@@ -552,7 +840,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/br88qkgp",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "unknown",
+      "elevator": "yes",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L014",
@@ -567,7 +863,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/aa80rjhr",
-    "image_path": "/listings/L014.jpg"
+    "image_path": "/listings/L014.jpg",
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "unknown",
+      "elevator": "yes",
+      "parking": "unknown",
+      "storage": "no"
+    }
   },
   {
     "id": "L033",
@@ -582,7 +886,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": null,
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "unknown",
+      "shelter": "unknown",
+      "balcony": "unknown",
+      "elevator": "unknown",
+      "parking": "unknown",
+      "storage": "unknown"
+    }
   },
   {
     "id": "L044",
@@ -597,7 +909,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.madlan.co.il/listings/lMLNoPWzXLi",
-    "image_path": "/listings/L044.jpg"
+    "image_path": "/listings/L044.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "unknown",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L060",
@@ -612,7 +932,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/bzbqe2yz",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "no",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L026",
@@ -627,7 +955,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/erzu7fzz",
-    "image_path": "/listings/L026.jpg"
+    "image_path": "/listings/L026.jpg",
+    "features": {
+      "mamad": "no",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "no",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L015",
@@ -642,7 +978,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/k7940a2t",
-    "image_path": "/listings/L015.jpg"
+    "image_path": "/listings/L015.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L061",
@@ -657,7 +1001,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/e256xu6c",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L041",
@@ -672,7 +1024,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.madlan.co.il/listings/FI56hFMoyVK",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "unknown",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "unknown"
+    }
   },
   {
     "id": "L083",
@@ -687,7 +1047,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/zzll0mhm",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L042",
@@ -702,7 +1070,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.madlan.co.il/listings/Du9Bnm9oVOO",
-    "image_path": "/listings/L042.jpg"
+    "image_path": "/listings/L042.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "unknown",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L079",
@@ -717,7 +1093,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/4mfd019u",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "unknown",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L037",
@@ -732,7 +1116,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": null,
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "unknown",
+      "shelter": "unknown",
+      "balcony": "unknown",
+      "elevator": "unknown",
+      "parking": "unknown",
+      "storage": "unknown"
+    }
   },
   {
     "id": "L016",
@@ -747,7 +1139,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/zginy9j4",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L088",
@@ -762,7 +1162,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/tcnf5ejy",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "unknown",
+      "shelter": "unknown",
+      "balcony": "unknown",
+      "elevator": "unknown",
+      "parking": "unknown",
+      "storage": "unknown"
+    }
   },
   {
     "id": "L017",
@@ -777,7 +1185,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/n6deezf7",
-    "image_path": "/listings/L017.jpg"
+    "image_path": "/listings/L017.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L018",
@@ -792,7 +1208,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/q2mojhbt",
-    "image_path": "/listings/L018.jpg"
+    "image_path": "/listings/L018.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L084",
@@ -807,7 +1231,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/7doqlxe0",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "yes",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L093",
@@ -822,7 +1254,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/vsh93q60",
-    "image_path": "/listings/L093.jpg"
+    "image_path": "/listings/L093.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L040",
@@ -837,7 +1277,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.madlan.co.il/listings/D1suYa13kON",
-    "image_path": "/listings/L040.jpg"
+    "image_path": "/listings/L040.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "unknown",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L070",
@@ -852,7 +1300,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/lmdu43zo",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L075",
@@ -867,7 +1323,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/hqx71ixy",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L090",
@@ -882,7 +1346,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/1tj2gha0",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L080",
@@ -897,7 +1369,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/0q7dxf6g",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L087",
@@ -912,7 +1392,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/ytligf2q",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L038",
@@ -927,7 +1415,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.madlan.co.il/listings/seVl4NC02XO",
-    "image_path": "/listings/L038.jpg"
+    "image_path": "/listings/L038.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "unknown",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L046",
@@ -942,7 +1438,15 @@
     "project": false,
     "page_scope": "city",
     "listing_url": "https://www.onmap.co.il/home-details/apartment-for-rent-tel-aviv-yafo-tel-khayim-skisxdkexx",
-    "image_path": "/listings/L046.webp"
+    "image_path": "/listings/L046.webp",
+    "features": {
+      "mamad": "yes",
+      "shelter": "unknown",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L072",
@@ -957,7 +1461,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/nafy4bhn",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L071",
@@ -972,7 +1484,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/5cd1ojg2",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "unknown",
+      "storage": "yes"
+    }
   },
   {
     "id": "L078",
@@ -987,7 +1507,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/3lojx3ho",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L039",
@@ -1002,7 +1530,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.madlan.co.il/listings/DT278yI5D4S",
-    "image_path": "/listings/L039.jpg"
+    "image_path": "/listings/L039.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "unknown",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L019",
@@ -1017,7 +1553,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/87h80vk0",
-    "image_path": "/listings/L019.jpg"
+    "image_path": "/listings/L019.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "no",
+      "storage": "no"
+    }
   },
   {
     "id": "L094",
@@ -1032,7 +1576,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/vojdfy71",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "unknown",
+      "elevator": "no",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L069",
@@ -1047,7 +1599,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/yl52xgfa",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "no",
+      "shelter": "yes",
+      "balcony": "unknown",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L074",
@@ -1062,7 +1622,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/ig2lb30q",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L076",
@@ -1077,7 +1645,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/y5bngh0z",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L077",
@@ -1092,7 +1668,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/qp2u2iff",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L096",
@@ -1107,7 +1691,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/o35zsmk2",
-    "image_path": "/listings/L096.jpg"
+    "image_path": "/listings/L096.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L095",
@@ -1122,7 +1714,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/ia1ov7xq",
-    "image_path": "/listings/L095.jpg"
+    "image_path": "/listings/L095.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L020",
@@ -1137,7 +1737,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/50vo7guc",
-    "image_path": "/listings/L020.jpg"
+    "image_path": "/listings/L020.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L092",
@@ -1152,7 +1760,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/mxs3yxad",
-    "image_path": "/listings/L092.jpg"
+    "image_path": "/listings/L092.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L031",
@@ -1167,7 +1783,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/06qbjw82",
-    "image_path": "/listings/L031.jpg"
+    "image_path": "/listings/L031.jpg",
+    "features": {
+      "mamad": "unknown",
+      "shelter": "unknown",
+      "balcony": "unknown",
+      "elevator": "unknown",
+      "parking": "unknown",
+      "storage": "unknown"
+    }
   },
   {
     "id": "L068",
@@ -1182,7 +1806,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/p7pd1uck",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L024",
@@ -1197,7 +1829,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/4utd5nsp",
-    "image_path": "/listings/L024.jpg"
+    "image_path": "/listings/L024.jpg",
+    "features": {
+      "mamad": "unknown",
+      "shelter": "unknown",
+      "balcony": "unknown",
+      "elevator": "unknown",
+      "parking": "unknown",
+      "storage": "unknown"
+    }
   },
   {
     "id": "L036",
@@ -1212,7 +1852,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.madlan.co.il/listings/IpQOVdDO0fN",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "unknown",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L027",
@@ -1227,7 +1875,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/yf5v2dd7",
-    "image_path": "/listings/L027.jpg"
+    "image_path": "/listings/L027.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L081",
@@ -1242,7 +1898,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/gr3rorwe",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L082",
@@ -1257,7 +1921,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/o7sm5y8g",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "yes",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L097",
@@ -1272,7 +1944,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/dfu772hm",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L073",
@@ -1287,7 +1967,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/drp4dtxt",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "unknown",
+      "shelter": "unknown",
+      "balcony": "unknown",
+      "elevator": "unknown",
+      "parking": "unknown",
+      "storage": "unknown"
+    }
   },
   {
     "id": "L028",
@@ -1302,7 +1990,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/b7v9vrwa",
-    "image_path": "/listings/L028.jpg"
+    "image_path": "/listings/L028.jpg",
+    "features": {
+      "mamad": "unknown",
+      "shelter": "unknown",
+      "balcony": "unknown",
+      "elevator": "unknown",
+      "parking": "unknown",
+      "storage": "unknown"
+    }
   },
   {
     "id": "L089",
@@ -1317,7 +2013,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/rrqln43h",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L029",
@@ -1332,7 +2036,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/sulneaey",
-    "image_path": "/listings/L029.jpg"
+    "image_path": "/listings/L029.jpg",
+    "features": {
+      "mamad": "unknown",
+      "shelter": "unknown",
+      "balcony": "unknown",
+      "elevator": "unknown",
+      "parking": "unknown",
+      "storage": "unknown"
+    }
   },
   {
     "id": "L035",
@@ -1347,7 +2059,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.madlan.co.il/listings/KdD0cIRP26n",
-    "image_path": "/listings/L035.jpg"
+    "image_path": "/listings/L035.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "unknown",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L034",
@@ -1362,7 +2082,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.madlan.co.il/listings/wgbD5G9cNsV",
-    "image_path": "/listings/L034.jpg"
+    "image_path": "/listings/L034.jpg",
+    "features": {
+      "mamad": "unknown",
+      "shelter": "unknown",
+      "balcony": "unknown",
+      "elevator": "unknown",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L021",
@@ -1377,7 +2105,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/w2pw161h",
-    "image_path": "/listings/L021.jpg"
+    "image_path": "/listings/L021.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "no"
+    }
   },
   {
     "id": "L050",
@@ -1392,7 +2128,15 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/qazdzit1",
-    "image_path": "/listings/L050.jpg"
+    "image_path": "/listings/L050.jpg",
+    "features": {
+      "mamad": "yes",
+      "shelter": "no",
+      "balcony": "yes",
+      "elevator": "yes",
+      "parking": "yes",
+      "storage": "yes"
+    }
   },
   {
     "id": "L023",
@@ -1407,6 +2151,14 @@
     "project": false,
     "page_scope": "neighborhood",
     "listing_url": "https://www.yad2.co.il/realestate/item/bclh797p",
-    "image_path": null
+    "image_path": null,
+    "features": {
+      "mamad": "no",
+      "shelter": "no",
+      "balcony": "unknown",
+      "elevator": "no",
+      "parking": "no",
+      "storage": "no"
+    }
   }
 ]
