@@ -2,6 +2,8 @@
 
 Version 2. The agent extracts listings by opening public search pages. The watcher does not open those sites. Every pass follows this rule base.
 
+Before a scan, read the current scan settings from the live board at `https://apartment-board.apps.grok.bot/api/board`, field `scanSettings`. Those settings replace the room counts, maximum rent, neighborhoods, and sources written below. If the board cannot be read, use the defaults in this file and say that the board settings were not read.
+
 Machine-readable copy: `rules.json`.
 
 ## R1. Who extracts
@@ -10,7 +12,7 @@ The agent opens the search pages and records what each page actually shows. A li
 
 ## R2. Sources
 
-Sources are not restricted. Any source that shows a matching apartment can be recorded: listing boards, aggregators, agency pages, and social posts. The source name is stored on the card.
+Open only the sources selected in the board scan settings. A source that is turned off is recorded as `not checked`, not as zero listings. The source name is stored on the card.
 
 ## R3. Pages to open
 
@@ -32,9 +34,9 @@ On Yad2, "מה יש בנכס" is a checklist. A dark item is present and a gray 
 
 ## R5. Rooms and price
 
-Keep rooms 4 or 4.5 only.
+Keep only the room counts selected in the board scan settings. The default is 4 or 4.5.
 
-There is no minimum rent. The only price ceiling is 12,500 ILS.
+There is no minimum rent. The price ceiling is the maximum rent in the board scan settings. The default is 12,500 ILS.
 
 If the price is missing, keep the card and mark it `price missing`. Do not invent a price.
 
@@ -44,7 +46,7 @@ If a price is present and above 12,500, drop the card.
 
 On a neighborhood search page, keep every card the page shows, including a similar listing from another neighborhood.
 
-On a city-wide page, keep a card only when its own neighborhood is on the allowlist: Yad Eliyahu, Bitzaron and Ramat Israel, Tel Haim, Neve Eliezer, Kfar Shalem, Neve Barbur, and Neve Chen.
+On a city-wide page, keep a card only when its own neighborhood is selected in the board scan settings. The default allowlist is Yad Eliyahu, Bitzaron and Ramat Israel, Tel Haim, Neve Eliezer, Kfar Shalem, Neve Barbur, and Neve Chen.
 
 ## R7. Projects
 

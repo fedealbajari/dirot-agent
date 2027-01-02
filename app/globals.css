@@ -36,6 +36,35 @@ h1 { margin: 0; font-size: 32px; letter-spacing: -0.03em; }
   border-color: var(--accent);
 }
 
+.scan-settings {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+.scan-settings h2 { margin: 0; font-size: 20px; }
+.scan-form { display: grid; gap: 8px; margin-top: 10px; }
+.scan-form label { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.scan-form input[type="time"], .scan-form input[type="number"] {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 10px;
+  padding: 6px 8px;
+}
+.scan-choices { display: flex; gap: 6px; flex-wrap: wrap; }
+.scan-choices button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+.scan-choices button.on {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
 .layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.8fr); gap: 16px; }
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .tabs button {

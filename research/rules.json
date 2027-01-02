@@ -5,6 +5,7 @@
   "rooms": [4, 4.5],
   "min_price": null,
   "max_price": 12500,
+  "scan_settings_url": "https://apartment-board.apps.grok.bot/api/board",
   "restrict_sources": false,
   "missing_price": "keep_flag",
   "neighborhood_page": "keep_every_card",

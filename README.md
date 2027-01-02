@@ -17,7 +17,7 @@ npm run dev
 
 ## חיפוש בוקר
 
-הריצה היומית ב־08:00 Asia/Jerusalem מתוארת ב־`research/MORNING.md`.
+הסריקה נבדקת כל שעה, ורצה לפי ההגדרות בלוח. ברירת המחדל היא כל יום ב־08:00 Asia/Jerusalem. הפרטים ב־`research/MORNING.md`.
 
 ## דוח טלגרם
 

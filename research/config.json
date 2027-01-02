@@ -17,6 +17,7 @@
   "sources": ["yad2", "madlan", "homeless", "onmap", "facebook"],
   "timezone": "Asia/Jerusalem",
   "report_hour": 8,
+  "scan_settings_url": "https://apartment-board.apps.grok.bot/api/board",
   "language": "he",
   "price_benchmarks": {
     "yad_eliyahu_4_room_signed": 8500,
