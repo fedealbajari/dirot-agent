@@ -12,6 +12,14 @@ import {
   safeListingUrl,
 } from "../lib/board";
 import { FEATURES, featureText, readFeatures, type FeatureKey } from "../lib/features";
+import {
+  DEFAULT_SCAN_SETTINGS,
+  SCAN_DAYS,
+  SCAN_NEIGHBORHOODS,
+  SCAN_ROOMS,
+  SCAN_SOURCES,
+  type ScanSettings,
+} from "../lib/scan-options";
 
 type Listing = {
   id: string;
@@ -96,6 +104,10 @@ export default function HomePage() {
   const [markOpen, setMarkOpen] = useState<string | null>(null);
   const [editingNote, setEditingNote] = useState<number | null>(null);
   const [editDraft, setEditDraft] = useState("");
+  const [scanSettings, setScanSettings] = useState<ScanSettings>(DEFAULT_SCAN_SETTINGS);
+  const [scanDraft, setScanDraft] = useState<ScanSettings>(DEFAULT_SCAN_SETTINGS);
+  const [lastScan, setLastScan] = useState<string | null>(null);
+  const [scanSaved, setScanSaved] = useState("");
 
   async function load() {
     const response = await fetch("/api/board");
@@ -109,6 +121,11 @@ export default function HomePage() {
     setNotes(data.notes);
     setMessages(data.messages);
     setUnlocked(Boolean(data.unlocked));
+    if (data.scanSettings) {
+      setScanSettings(data.scanSettings);
+      setScanDraft(data.scanSettings);
+    }
+    setLastScan(typeof data.lastScan === "string" ? data.lastScan : null);
     return data as { marks: Mark[] };
   }
 
@@ -236,6 +253,24 @@ export default function HomePage() {
     await load();
   }
 
+  function toggleScanList<T extends string | number>(key: "days" | "rooms" | "neighborhoods" | "sources", value: T) {
+    setScanDraft((current) => {
+      const list = current[key] as T[];
+      const next = list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
+      return { ...current, [key]: next };
+    });
+  }
+
+  async function saveScanSettings() {
+    if (!unlocked) {
+      setError("צריך סיסמה כדי לשנות את הגדרות הסריקה.");
+      return;
+    }
+    if (!(await write("/api/scan-settings", scanDraft))) return;
+    setScanSaved("ההגדרות נשמרו");
+    await load();
+  }
+
   async function sendAgent() {
     const body = agentDraft.trim();
     if (!person || !unlocked || !body) return;
@@ -281,6 +316,108 @@ export default function HomePage() {
       ) : null}
       {!person ? <p className="sub">בחרו שם כדי לסמן דירה או לכתוב הערה.</p> : null}
       {person && !unlocked ? <p className="sub">צריך סיסמה כדי לסמן, לכתוב הערה או לשלוח הודעה.</p> : null}
+
+      <section className="scan-settings">
+        <h2>סריקה</h2>
+        <p className="sub">
+          {scanSettings.enabled ? "הסריקה פעילה" : "הסריקה כבויה"}
+          {" · "}
+          {String(scanSettings.hour).padStart(2, "0")}:{String(scanSettings.minute).padStart(2, "0")} Asia/Jerusalem
+          {" · "}
+          {SCAN_DAYS.filter((day) => scanSettings.days.includes(day.id)).map((day) => day.label).join(", ")}
+        </p>
+        <p className="sub">סריקה אחרונה: {lastScan ?? "אין סריקה שמורה"}</p>
+        <p className="sub">
+          {scanSettings.rooms.join(", ")} חדרים · עד {scanSettings.max_price.toLocaleString("he-IL")} ₪
+          {" · "}
+          {scanSettings.sources.map((source) => SOURCE[source] ?? source).join(", ")}
+        </p>
+        {unlocked ? (
+          <div className="scan-form">
+            <label>
+              <input
+                type="checkbox"
+                checked={scanDraft.enabled}
+                onChange={(event) => setScanDraft((current) => ({ ...current, enabled: event.target.checked }))}
+              />
+              סריקה פעילה
+            </label>
+            <label>
+              שעה
+              <input
+                type="time"
+                value={`${String(scanDraft.hour).padStart(2, "0")}:${String(scanDraft.minute).padStart(2, "0")}`}
+                onChange={(event) => {
+                  const [hour, minute] = event.target.value.split(":").map(Number);
+                  if (!Number.isInteger(hour) || !Number.isInteger(minute)) return;
+                  setScanDraft((current) => ({ ...current, hour, minute }));
+                }}
+              />
+            </label>
+            <label>
+              מחיר מרבי
+              <input
+                type="number"
+                min={1}
+                value={scanDraft.max_price}
+                onChange={(event) => setScanDraft((current) => ({ ...current, max_price: Number(event.target.value) }))}
+              />
+            </label>
+            <div className="scan-choices">
+              {SCAN_DAYS.map((day) => (
+                <button
+                  key={day.id}
+                  type="button"
+                  className={scanDraft.days.includes(day.id) ? "on" : ""}
+                  onClick={() => toggleScanList("days", day.id)}
+                >
+                  {day.label}
+                </button>
+              ))}
+            </div>
+            <div className="scan-choices">
+              {SCAN_ROOMS.map((rooms) => (
+                <button
+                  key={rooms}
+                  type="button"
+                  className={scanDraft.rooms.includes(rooms) ? "on" : ""}
+                  onClick={() => toggleScanList("rooms", rooms)}
+                >
+                  {rooms} חדרים
+                </button>
+              ))}
+            </div>
+            <div className="scan-choices">
+              {SCAN_SOURCES.map((source) => (
+                <button
+                  key={source}
+                  type="button"
+                  className={scanDraft.sources.includes(source) ? "on" : ""}
+                  onClick={() => toggleScanList("sources", source)}
+                >
+                  {SOURCE[source]}
+                </button>
+              ))}
+            </div>
+            <div className="scan-choices">
+              {SCAN_NEIGHBORHOODS.map((neighborhood) => (
+                <button
+                  key={neighborhood}
+                  type="button"
+                  className={scanDraft.neighborhoods.includes(neighborhood) ? "on" : ""}
+                  onClick={() => toggleScanList("neighborhoods", neighborhood)}
+                >
+                  {neighborhood}
+                </button>
+              ))}
+            </div>
+            <button className="primary" type="button" onClick={saveScanSettings}>שמירת הגדרות</button>
+            {scanSaved ? <p className="sub">{scanSaved}</p> : null}
+          </div>
+        ) : (
+          <p className="sub">צריך סיסמה כדי לשנות את הגדרות הסריקה.</p>
+        )}
+      </section>
 
       <div className="layout">
         <section>
