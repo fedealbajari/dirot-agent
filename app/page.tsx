@@ -94,6 +94,8 @@ export default function HomePage() {
   const [error, setError] = useState("");
   const [requiredFeatures, setRequiredFeatures] = useState<FeatureKey[]>([]);
   const [markOpen, setMarkOpen] = useState<string | null>(null);
+  const [editingNote, setEditingNote] = useState<number | null>(null);
+  const [editDraft, setEditDraft] = useState("");
 
   async function load() {
     const response = await fetch("/api/board");
@@ -126,9 +128,9 @@ export default function HomePage() {
     await load();
   }
 
-  async function write(path: string, payload: unknown): Promise<boolean> {
+  async function write(path: string, payload: unknown, method = "POST"): Promise<boolean> {
     const response = await fetch(path, {
-      method: "POST",
+      method,
       headers: { "content-type": "application/json" },
       body: JSON.stringify(payload),
     });
@@ -206,6 +208,31 @@ export default function HomePage() {
     if (!person || !unlocked || !body) return;
     if (!(await write("/api/notes", { person, listingId, body }))) return;
     setNoteDraft((current) => ({ ...current, [listingId]: "" }));
+    await load();
+  }
+
+  function startEdit(note: Note) {
+    setEditingNote(note.id);
+    setEditDraft(note.body);
+  }
+
+  async function saveNote(noteId: number) {
+    const body = editDraft.trim();
+    if (!person || !unlocked || !body) return;
+    if (!(await write("/api/notes", { person, id: noteId, body }, "PATCH"))) return;
+    setEditingNote(null);
+    setEditDraft("");
+    await load();
+  }
+
+  async function deleteNote(noteId: number) {
+    if (!person || !unlocked) return;
+    if (!window.confirm("למחוק את ההערה?")) return;
+    if (!(await write("/api/notes", { person, id: noteId }, "DELETE"))) return;
+    if (editingNote === noteId) {
+      setEditingNote(null);
+      setEditDraft("");
+    }
     await load();
   }
 
@@ -411,12 +438,37 @@ export default function HomePage() {
                   </button>
                 </div>
                 <div className="notes">
-                  {notes.filter((note) => note.listing_id === item.id).map((note) => (
-                    <div className="note" key={note.id}>
-                      <small>{note.person}</small>
-                      <div>{note.body}</div>
-                    </div>
-                  ))}
+                  {notes.filter((note) => note.listing_id === item.id).map((note) => {
+                    const mine = Boolean(person) && note.person === person;
+                    const editing = editingNote === note.id;
+                    return (
+                      <div className="note" key={note.id}>
+                        <small>{note.person}</small>
+                        {editing ? (
+                          <div className="note-edit">
+                            <textarea
+                              value={editDraft}
+                              onChange={(event) => setEditDraft(event.target.value)}
+                              rows={2}
+                              maxLength={500}
+                            />
+                            <div className="note-actions">
+                              <button className="primary" type="button" onClick={() => saveNote(note.id)}>שמירה</button>
+                              <button type="button" onClick={() => { setEditingNote(null); setEditDraft(""); }}>ביטול</button>
+                            </div>
+                          </div>
+                        ) : (
+                          <div>{note.body}</div>
+                        )}
+                        {mine && !editing ? (
+                          <div className="note-actions">
+                            <button type="button" onClick={() => startEdit(note)}>עריכה</button>
+                            <button type="button" onClick={() => deleteNote(note.id)}>מחיקה</button>
+                          </div>
+                        ) : null}
+                      </div>
+                    );
+                  })}
                 </div>
                 <div className="row">
                   <input
